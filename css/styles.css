@@ -746,8 +746,8 @@ button {
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  /* Tono atardecer costero del Pacífico extraído del borde izquierdo de hero-pupuya-costa.jpg */
-  background: linear-gradient(180deg, #9E9489 0%, #6D716D 44%, #525756 76%, #3A3836 100%);
+  /* Tono estuco arena iluminado por el sol, extraído del borde izquierdo real de botella-hero.jpg */
+  background: linear-gradient(120deg, #8B6944 0%, #9F7C56 34%, #AA8860 60%, #7C5C3B 100%);
   color: var(--color-ivory);
 }
 
@@ -770,41 +770,42 @@ button {
   width: 100%;
   height: 70%;
   object-fit: cover;
-  object-position: center 44%;
+  object-position: center 48%;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
 }
 
-/* En escritorio widescreen: preservamos la botella y la copa dorada frente al mar de Pupuya 100% íntegras */
+/* En escritorio widescreen: preservamos la botella 100% íntegra en centro-derecha sin recortarla,
+   dejando aire limpio entre la botella y la tarjeta flotante Spritz */
 @media (min-width: 960px) {
   .hero__bottle-img {
-    right: 2vw;
-    width: 50vw;
+    right: 4vw;
+    width: 64vw;
     height: 100%;
-    max-width: 700px;
-    object-position: center 48%;
+    max-width: 980px;
+    object-position: center 46%;
     -webkit-mask-image: linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.55) 10%,
-      #000 22%,
-      #000 92%,
-      rgba(0, 0, 0, 0.5) 97%,
+      rgba(0, 0, 0, 0.55) 14%,
+      #000 30%,
+      #000 88%,
+      rgba(0, 0, 0, 0.45) 96%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.55) 10%,
-      #000 22%,
-      #000 92%,
-      rgba(0, 0, 0, 0.5) 97%,
+      rgba(0, 0, 0, 0.55) 14%,
+      #000 30%,
+      #000 88%,
+      rgba(0, 0, 0, 0.45) 96%,
       transparent 100%
     );
   }
 }
 
-/* Degradado sutil ÚNICAMENTE detrás del texto para legibilidad sin oscurecer la botella ni el color dorado del licor */
+/* Degradado sutil ÚNICAMENTE detrás del texto para legibilidad sin oscurecer la botella */
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -813,14 +814,14 @@ button {
   background:
     linear-gradient(
       to top,
-      rgba(26, 23, 20, 0.94) 0%,
-      rgba(26, 23, 20, 0.85) 32%,
-      rgba(26, 23, 20, 0.24) 48%,
+      rgba(34, 24, 15, 0.94) 0%,
+      rgba(34, 24, 15, 0.86) 32%,
+      rgba(34, 24, 15, 0.25) 48%,
       transparent 60%
     ),
     linear-gradient(
       to bottom,
-      rgba(22, 20, 18, 0.36) 0%,
+      rgba(22, 16, 10, 0.34) 0%,
       transparent 16%
     );
 }
@@ -830,14 +831,14 @@ button {
     background:
       linear-gradient(
         90deg,
-        rgba(24, 22, 20, 0.62) 0%,
-        rgba(24, 22, 20, 0.42) 32%,
-        rgba(24, 22, 20, 0.08) 50%,
-        transparent 66%
+        rgba(28, 20, 12, 0.54) 0%,
+        rgba(28, 20, 12, 0.3) 34%,
+        rgba(28, 20, 12, 0.05) 52%,
+        transparent 68%
       ),
       linear-gradient(
         180deg,
-        rgba(24, 22, 20, 0.32) 0%,
+        rgba(28, 20, 12, 0.28) 0%,
         transparent 22%
       );
   }
