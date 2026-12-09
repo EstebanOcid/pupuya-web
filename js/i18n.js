@@ -215,7 +215,7 @@
           name: 'Pupuya en las Rocas',
           description:
             'La forma más honesta de descubrir 100% huesillo. Sin añadidos ni artificios: solo frío, cristal tallado y la luz dorada de Pupuya.',
-          image: './assets/images/coctel-en-las-rocas.png',
+          image: './assets/images/coctel-pupuya-rocas-real.jpg',
           alt: 'Aperitivo de Huesillo servido puro en vaso bajo de cristal tallado con esfera de hielo cristalino bajo luz dorada',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '90 ml' },
@@ -440,7 +440,7 @@
           name: 'Pupuya on the Rocks',
           description:
             'The most honest way to taste 100% huesillo. Nothing added: just cold cut crystal and the warm golden light of Pupuya.',
-          image: './assets/images/coctel-en-las-rocas.png',
+          image: './assets/images/coctel-pupuya-rocas-real.jpg',
           alt: 'Huesillo Aperitif served neat over a crystal ice sphere in a faceted lowball glass',
           ingredients: [
             { item: 'Huesillo Aperitif', amount: '90 ml' },
@@ -665,7 +665,7 @@
           name: 'Pupuya on the Rocks',
           description:
             'A forma mais honesta de apreciar 100% huesillo. Sem artifícios: apenas gelo límpido, cristal lapidado e a luz dourada de Pupuya.',
-          image: './assets/images/coctel-en-las-rocas.png',
+          image: './assets/images/coctel-pupuya-rocas-real.jpg',
           alt: 'Aperitivo de Huesillo puro em copo baixo de cristal lapidado com esfera de gelo cristalino',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '90 ml' },
@@ -890,7 +890,7 @@
           name: 'Pupuya со льдом',
           description:
             'Самый честный способ почувствовать 100% уэсильо. Ничего лишнего: только прохлада, гранёный хрусталь и тёплый золотой свет Пупуйи.',
-          image: './assets/images/coctel-en-las-rocas.png',
+          image: './assets/images/coctel-pupuya-rocas-real.jpg',
           alt: 'Аперитив из уэсильо в хрустальном бокале рокс с ледяной сферой в золотых лучах солнца',
           ingredients: [
             { item: 'Аперитив из уэсильо', amount: '90 мл' },
