@@ -746,8 +746,8 @@ button {
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  /* Tono estuco arena iluminado por el sol, extraído del borde izquierdo real de botella-hero.jpg */
-  background: linear-gradient(120deg, #8B6944 0%, #9F7C56 34%, #AA8860 60%, #7C5C3B 100%);
+  /* Tono atardecer costero del Pacífico extraído del borde izquierdo de hero-pupuya-costa.jpg */
+  background: linear-gradient(180deg, #9E9489 0%, #6D716D 44%, #525756 76%, #3A3836 100%);
   color: var(--color-ivory);
 }
 
@@ -770,42 +770,41 @@ button {
   width: 100%;
   height: 70%;
   object-fit: cover;
-  object-position: center 48%;
+  object-position: center 44%;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 76%, transparent 100%);
 }
 
-/* En escritorio widescreen: preservamos la botella 100% íntegra en centro-derecha sin recortarla,
-   dejando aire limpio entre la botella y la tarjeta flotante Spritz */
+/* En escritorio widescreen: preservamos la botella y la copa dorada frente al mar de Pupuya 100% íntegras */
 @media (min-width: 960px) {
   .hero__bottle-img {
-    right: 4vw;
-    width: 64vw;
+    right: 2vw;
+    width: 50vw;
     height: 100%;
-    max-width: 980px;
-    object-position: center 46%;
+    max-width: 700px;
+    object-position: center 48%;
     -webkit-mask-image: linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.55) 14%,
-      #000 30%,
-      #000 88%,
-      rgba(0, 0, 0, 0.45) 96%,
+      rgba(0, 0, 0, 0.55) 10%,
+      #000 22%,
+      #000 92%,
+      rgba(0, 0, 0, 0.5) 97%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.55) 14%,
-      #000 30%,
-      #000 88%,
-      rgba(0, 0, 0, 0.45) 96%,
+      rgba(0, 0, 0, 0.55) 10%,
+      #000 22%,
+      #000 92%,
+      rgba(0, 0, 0, 0.5) 97%,
       transparent 100%
     );
   }
 }
 
-/* Degradado sutil ÚNICAMENTE detrás del texto para legibilidad sin oscurecer la botella */
+/* Degradado sutil ÚNICAMENTE detrás del texto para legibilidad sin oscurecer la botella ni el color dorado del licor */
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -814,14 +813,14 @@ button {
   background:
     linear-gradient(
       to top,
-      rgba(34, 24, 15, 0.94) 0%,
-      rgba(34, 24, 15, 0.86) 32%,
-      rgba(34, 24, 15, 0.25) 48%,
+      rgba(26, 23, 20, 0.94) 0%,
+      rgba(26, 23, 20, 0.85) 32%,
+      rgba(26, 23, 20, 0.24) 48%,
       transparent 60%
     ),
     linear-gradient(
       to bottom,
-      rgba(22, 16, 10, 0.34) 0%,
+      rgba(22, 20, 18, 0.36) 0%,
       transparent 16%
     );
 }
@@ -831,14 +830,14 @@ button {
     background:
       linear-gradient(
         90deg,
-        rgba(28, 20, 12, 0.54) 0%,
-        rgba(28, 20, 12, 0.3) 34%,
-        rgba(28, 20, 12, 0.05) 52%,
-        transparent 68%
+        rgba(24, 22, 20, 0.62) 0%,
+        rgba(24, 22, 20, 0.42) 32%,
+        rgba(24, 22, 20, 0.08) 50%,
+        transparent 66%
       ),
       linear-gradient(
         180deg,
-        rgba(28, 20, 12, 0.28) 0%,
+        rgba(24, 22, 20, 0.32) 0%,
         transparent 22%
       );
   }
@@ -1728,6 +1727,100 @@ button {
   height: 4px;
   background-color: var(--color-parchment-deep);
   transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   6B. DÍPTICO EDITORIAL (DEL DÍA A LA NOCHE)
+   Fotografía real mostrando el color dorado luminoso del aperitivo y la botella
+   ========================================================================== */
+
+.editorial-gallery {
+  background-color: var(--color-parchment);
+  padding: clamp(4.5rem, 8vw, 7.5rem) 0;
+  border-bottom: 1px solid rgba(185, 134, 74, 0.25);
+}
+
+.editorial-gallery__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+@media (min-width: 820px) {
+  .editorial-gallery__head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.editorial-gallery__title {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  margin-top: 0.5rem;
+}
+
+.editorial-gallery__title .serif-italic {
+  color: var(--color-coral-deep);
+}
+
+.editorial-gallery__note {
+  max-width: 38ch;
+  font-size: 0.94rem;
+  color: var(--color-ink-muted);
+}
+
+.editorial-gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+@media (min-width: 780px) {
+  .editorial-gallery__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .editorial-gallery__item--offset {
+    margin-top: 3.25rem;
+  }
+}
+
+.editorial-gallery__frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-palm-deep);
+}
+
+.editorial-gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 950ms var(--ease-editorial);
+}
+
+.editorial-gallery__item:hover .editorial-gallery__img {
+  transform: scale(1.03);
+}
+
+.editorial-gallery__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 0.95rem;
+  border-top: 1px solid rgba(31, 25, 18, 0.14);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.editorial-gallery__num {
+  color: var(--color-gold-dark);
 }
 
 /* ==========================================================================

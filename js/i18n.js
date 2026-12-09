@@ -39,14 +39,14 @@
         'hero.cta': 'Descubrir el aperitivo',
         'hero.cardKicker': 'Receta Estrella',
         'hero.cardTitle': 'Huesillo Spritz',
-        'hero.cardMeta': 'Espumante · Huesillo · Tomillo',
+        'hero.cardMeta': 'Espumante · Huesillo · Romero',
 
-        'purity.capLeft': 'La hora dorada',
+        'purity.capLeft': 'Original y Natural · 750 cc',
         'purity.capRight': '100% Fruta Real',
         'purity.kicker': 'Aperitivo de Huesillo — Ovando Cid',
         'purity.titleHtml': 'Solo huesillo. <span class="serif-italic">Nada más.</span>',
         'purity.p1Html':
-          'Nacido del sol de verano, nuestro aperitivo se elabora exclusivamente con <strong>huesillo real seleccionado</strong>, respetando intacta su dulzura fresca, su aroma vibrante y su color ámbar natural.',
+          'Nacido del sol de verano, nuestro aperitivo se elabora exclusivamente con <strong>huesillo real seleccionado</strong>, respetando intacta su dulzura fresca, su aroma vibrante y su color dorado luminoso natural.',
         'purity.p2Html':
           '<strong>Sin colorantes, sin saborizantes.</strong> Despojamos al huesillo de cualquier artificio para revelar un aperitivo liviano, sofisticado y contemporáneo, pensado para abrir la tarde frente al mar o en terraza.',
         'purity.quote':
@@ -56,7 +56,7 @@
         'purity.l2Label': 'Sin añadidos',
         'purity.l2Value': 'Sin colorantes, sin saborizantes',
         'purity.l3Label': 'Carácter',
-        'purity.l3Value': 'Frutal y veraniego',
+        'purity.l3Value': 'Dorado y veraniego',
 
         'cocktails.kicker': 'El Ritual del Aperitivo',
         'cocktails.title': 'Carta de Cócteles',
@@ -85,6 +85,15 @@
         'ribbon.1': '100% Huesillo Real',
         'ribbon.2': 'Sin Colorantes · Sin Saborizantes',
         'ribbon.3': 'Elaborado en Pupuya por Ovando Cid',
+
+        'gallery.kicker': 'Escenas de Verano',
+        'gallery.titleHtml': 'Del sol de la tarde <span class="serif-italic">a la noche</span>',
+        'gallery.note':
+          'Su tono dorado brillante nace únicamente de la fruta y se adapta al ritmo pausado de cada encuentro.',
+        'gallery.cap1': 'Tarde de piscina & jardín',
+        'gallery.loc1': 'Luz dorada',
+        'gallery.cap2': 'Brindis al anochecer',
+        'gallery.loc2': 'Entre amigos',
 
         'contact.kicker': 'HORECA & Contacto',
         'contact.titleHtml': 'Lleva el verano <span class="serif-italic">a tu barra</span>',
@@ -132,20 +141,20 @@
           tag: 'N° 01 — Receta Estrella',
           name: 'Huesillo Spritz',
           description:
-            'Burbujeante, aéreo y dorado. El emblema de la tarde en la costa, donde la frescura del espumante eleva el perfume natural del huesillo.',
-          image: './assets/images/coctel-huesillo-spritz.png',
-          alt: 'Huesillo Spritz servido en copa de vino con lámina de huesillo y tomillo fresco bajo luz de verano',
+            'Burbujeante, aéreo y dorado brillante. El emblema de la tarde en la costa, donde la frescura del espumante eleva el perfume natural del huesillo.',
+          image: './assets/images/coctel-huesillo-spritz-real.jpg',
+          alt: 'Copa balón de Huesillo Spritz dorado luminoso con hielo cristalino, romero fresco y flor de lavanda',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '60 ml' },
             { item: 'Espumante Brut bien frío', amount: '90 ml' },
             { item: 'Agua con gas', amount: '30 ml' }
           ],
-          glass: 'Copa de vino amplia con abundante hielo',
-          garnish: 'Lámina fina de huesillo y ramita de tomillo fresco',
+          glass: 'Copa balón o copa de vino amplia con abundante hielo',
+          garnish: 'Ramita de romero fresco y flor de lavanda',
           steps: [
-            'Llena una copa de vino amplia con cubos grandes de hielo cristalino para enfriar la copa.',
+            'Llena una copa amplia con cubos grandes de hielo cristalino para enfriar el cristal.',
             'Vierte el Aperitivo de Huesillo, suma el espumante Brut muy frío y corona con un toque de agua con gas.',
-            'Integra con un giro suave de cucharilla y decora con una lámina de huesillo y tomillo fresco.'
+            'Integra con un giro suave de cucharilla y decora con romero fresco y una flor de lavanda.'
           ]
         },
         {
@@ -154,20 +163,20 @@
           tag: 'N° 02 — Fresco & Botánico',
           name: 'Huesillo Tonic',
           description:
-            'Ligero, seco y chispeante. El amargor elegante de la tónica realza la fruta limpia del huesillo sin opacar su suavidad de verano.',
-          image: './assets/images/coctel-huesillo-tonic.png',
-          alt: 'Huesillo Tonic en copa balón con burbujas doradas, hielo cristalino, tomillo y lámina de huesillo',
+            'Ligero, seco y chispeante. El amargor elegante de la tónica realza la fruta limpia y el brillo dorado pálido del huesillo.',
+          image: './assets/images/coctel-huesillo-tonic-real.jpg',
+          alt: 'Copa de Huesillo Tonic dorado brillante con hielo y burbujas finas sostenida al sol de verano',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '60 ml' },
             { item: 'Agua tónica seca bien fría', amount: '120 ml' },
-            { item: 'Piel de pomelo rosado', amount: '1 twist' }
+            { item: 'Piel de pomelo o limón', amount: '1 twist' }
           ],
           glass: 'Copa balón grande con hielo compacto',
-          garnish: 'Lámina de huesillo, tomillo fresco y perfume de pomelo',
+          garnish: 'Perfume de piel cítrica fresca o ramita de romero',
           steps: [
             'Colma una copa balón con cubos grandes de hielo sólido y gira suavemente para templar el cristal.',
             'Sirve el Aperitivo de Huesillo y vierte el agua tónica despacio por el borde interno para conservar su burbuja fina.',
-            'Exprime los aceites de la piel de pomelo sobre la copa y finaliza con tomillo y una lámina de huesillo.'
+            'Exprime suavemente los aceites de la piel cítrica sobre la copa y sirve de inmediato.'
           ]
         },
         {
@@ -201,7 +210,7 @@
           tag: 'N° 04 — Puro & Mineral',
           name: 'En las Rocas',
           description:
-            'La forma más honesta de descubrir 100% huesillo. Sin añadidos ni artificios: solo frío, cristal tallado y la luz ámbar de Pupuya.',
+            'La forma más honesta de descubrir 100% huesillo. Sin añadidos ni artificios: solo frío, cristal tallado y la luz dorada de Pupuya.',
           image: './assets/images/coctel-en-las-rocas.png',
           alt: 'Aperitivo de Huesillo servido puro en vaso bajo de cristal tallado con esfera de hielo cristalino bajo luz dorada',
           ingredients: [
@@ -251,14 +260,14 @@
         'hero.cta': 'Discover the aperitif',
         'hero.cardKicker': 'Signature Recipe',
         'hero.cardTitle': 'Huesillo Spritz',
-        'hero.cardMeta': 'Sparkling Wine · Huesillo · Thyme',
+        'hero.cardMeta': 'Sparkling Wine · Huesillo · Rosemary',
 
-        'purity.capLeft': 'Golden Hour',
+        'purity.capLeft': 'Original & Natural · 750 ml',
         'purity.capRight': '100% Real Fruit',
         'purity.kicker': 'Huesillo Aperitif — Ovando Cid',
         'purity.titleHtml': 'Pure huesillo. <span class="serif-italic">Nothing else.</span>',
         'purity.p1Html':
-          'Born under the summer sun, our aperitif is crafted exclusively from <strong>selected real sun-dried huesillo peaches</strong>, preserving their crisp sweetness, vibrant aroma, and natural amber glow.',
+          'Born under the summer sun, our aperitif is crafted exclusively from <strong>selected real sun-dried huesillo peaches</strong>, preserving their crisp sweetness, vibrant aroma, and natural luminous golden glow.',
         'purity.p2Html':
           '<strong>No artificial colors, no flavorings.</strong> We strip away every artifice to reveal a light, sophisticated, contemporary aperitif made to open golden hour by the sea or on a sunlit terrace.',
         'purity.quote':
@@ -268,7 +277,7 @@
         'purity.l2Label': 'No additives',
         'purity.l2Value': 'No colors, no flavorings',
         'purity.l3Label': 'Character',
-        'purity.l3Value': 'Fruity & sun-kissed',
+        'purity.l3Value': 'Golden & sun-kissed',
 
         'cocktails.kicker': 'The Aperitif Ritual',
         'cocktails.title': 'Cocktail Menu',
@@ -297,6 +306,15 @@
         'ribbon.1': '100% Real Huesillo',
         'ribbon.2': 'No Colors · No Flavorings',
         'ribbon.3': 'Crafted in Pupuya by Ovando Cid',
+
+        'gallery.kicker': 'Summer Scenes',
+        'gallery.titleHtml': 'From sunlit afternoons <span class="serif-italic">into dusk</span>',
+        'gallery.note':
+          'Its bright golden hue comes purely from real fruit, flowing effortlessly with the rhythm of every gathering.',
+        'gallery.cap1': 'Poolside & coastal garden',
+        'gallery.loc1': 'Golden light',
+        'gallery.cap2': 'Twilight toast',
+        'gallery.loc2': 'Among friends',
 
         'contact.kicker': 'HORECA & Contact',
         'contact.titleHtml': 'Bring summer <span class="serif-italic">to your bar</span>',
@@ -344,20 +362,20 @@
           tag: 'No. 01 — Signature Recipe',
           name: 'Huesillo Spritz',
           description:
-            'Effervescent, airy, and golden. Our coastal sunset icon, where crisp Brut sparkling wine lifts the natural perfume of sun-dried huesillo.',
-          image: './assets/images/coctel-huesillo-spritz.png',
-          alt: 'Huesillo Spritz served in a wine glass with dehydrated huesillo slice and fresh thyme in summer light',
+            'Effervescent, airy, and radiant gold. Our coastal sunset icon, where crisp Brut sparkling wine lifts the natural perfume of sun-dried huesillo.',
+          image: './assets/images/coctel-huesillo-spritz-real.jpg',
+          alt: 'Luminous golden Huesillo Spritz in a copa glass with crystal ice, fresh rosemary sprig, and lavender blossom',
           ingredients: [
             { item: 'Huesillo Aperitif', amount: '60 ml' },
             { item: 'Chilled Brut Sparkling Wine', amount: '90 ml' },
             { item: 'Sparkling Water', amount: '30 ml' }
           ],
-          glass: 'Large wine glass packed with crystal ice',
-          garnish: 'Thin huesillo slice and a sprig of fresh thyme',
+          glass: 'Large copa or wine glass packed with crystal ice',
+          garnish: 'Fresh rosemary sprig and lavender blossom',
           steps: [
-            'Fill a generous wine glass with large crystal-clear ice cubes to chill the glass.',
+            'Fill a generous glass with large crystal-clear ice cubes to chill the crystal.',
             'Pour the Huesillo Aperitif, add well-chilled Brut sparkling wine, and top with a splash of soda.',
-            'Gently fold with a bar spoon and garnish with a huesillo slice and fresh thyme.'
+            'Gently fold with a bar spoon and garnish with fresh rosemary and a lavender blossom.'
           ]
         },
         {
@@ -366,20 +384,20 @@
           tag: 'No. 02 — Crisp & Botanical',
           name: 'Huesillo Tonic',
           description:
-            'Light, dry, and sparkling. The refined bitterness of dry tonic water highlights the clean fruit without overshadowing its summer softness.',
-          image: './assets/images/coctel-huesillo-tonic.png',
-          alt: 'Huesillo Tonic in a balloon glass with golden bubbles, crystal ice, thyme and huesillo slice',
+            'Light, dry, and sparkling. The refined bitterness of dry tonic water highlights the clean fruit and pale golden clarity.',
+          image: './assets/images/coctel-huesillo-tonic-real.jpg',
+          alt: 'Sparkling pale-golden Huesillo Tonic glass filled with crystal ice held in summer sunlight',
           ingredients: [
             { item: 'Huesillo Aperitif', amount: '60 ml' },
             { item: 'Chilled Dry Tonic Water', amount: '120 ml' },
-            { item: 'Pink Grapefruit Peel', amount: '1 twist' }
+            { item: 'Grapefruit or Lemon Peel', amount: '1 twist' }
           ],
           glass: 'Large copa balloon glass with solid ice',
-          garnish: 'Huesillo slice, fresh thyme, and grapefruit oils',
+          garnish: 'Fresh citrus peel oils or rosemary sprig',
           steps: [
             'Fill a copa balloon glass with large solid ice cubes and swirl gently to chill.',
             'Pour the Huesillo Aperitif and slowly add dry tonic water along the inner rim to preserve fine bubbles.',
-            'Express pink grapefruit peel oils over the glass and finish with thyme and a huesillo slice.'
+            'Express fresh citrus peel oils over the glass and serve immediately.'
           ]
         },
         {
@@ -413,7 +431,7 @@
           tag: 'No. 04 — Pure & Mineral',
           name: 'On the Rocks',
           description:
-            'The most honest way to taste 100% huesillo. Nothing added: just cold cut crystal and the warm amber light of Pupuya.',
+            'The most honest way to taste 100% huesillo. Nothing added: just cold cut crystal and the warm golden light of Pupuya.',
           image: './assets/images/coctel-en-las-rocas.png',
           alt: 'Huesillo Aperitif served neat over a crystal ice sphere in a faceted lowball glass',
           ingredients: [
@@ -463,14 +481,14 @@
         'hero.cta': 'Descobrir o aperitivo',
         'hero.cardKicker': 'Receita Estrela',
         'hero.cardTitle': 'Huesillo Spritz',
-        'hero.cardMeta': 'Espumante · Huesillo · Tomilho',
+        'hero.cardMeta': 'Espumante · Huesillo · Alecrim',
 
-        'purity.capLeft': 'A hora dourada',
+        'purity.capLeft': 'Original & Natural · 750 ml',
         'purity.capRight': '100% Fruta Real',
         'purity.kicker': 'Aperitivo de Huesillo — Ovando Cid',
         'purity.titleHtml': 'Apenas huesillo. <span class="serif-italic">Nada mais.</span>',
         'purity.p1Html':
-          'Nascido sob o sol do verão, nosso aperitivo é elaborado exclusivamente com <strong>huesillo real selecionado</strong> (pêssego seco ao sol), preservando intactos sua doçura fresca, seu aroma vibrante e sua cor âmbar natural.',
+          'Nascido sob o sol do verão, nosso aperitivo é elaborado exclusivamente com <strong>huesillo real selecionado</strong> (pêssego seco ao sol), preservando intactos sua doçura fresca, seu aroma vibrante e sua cor dourada luminosa natural.',
         'purity.p2Html':
           '<strong>Sem corantes, sem aromatizantes.</strong> Retiramos qualquer artifício para revelar um aperitivo leve, sofisticado e contemporâneo, feito para abrir o fim de tarde à beira-mar ou no terraço.',
         'purity.quote':
@@ -480,7 +498,7 @@
         'purity.l2Label': 'Sem aditivos',
         'purity.l2Value': 'Sem corantes, sem aromatizantes',
         'purity.l3Label': 'Caráter',
-        'purity.l3Value': 'Frutado e solar',
+        'purity.l3Value': 'Dourado e solar',
 
         'cocktails.kicker': 'O Ritual do Aperitivo',
         'cocktails.title': 'Carta de Drinques',
@@ -509,6 +527,15 @@
         'ribbon.1': '100% Huesillo Real',
         'ribbon.2': 'Sem Corantes · Sem Aromatizantes',
         'ribbon.3': 'Elaborado em Pupuya por Ovando Cid',
+
+        'gallery.kicker': 'Cenas de Verão',
+        'gallery.titleHtml': 'Do sol da tarde <span class="serif-italic">ao entardecer</span>',
+        'gallery.note':
+          'Seu dourado luminoso vem unicamente da fruta e acompanha o ritmo sereno de cada encontro.',
+        'gallery.cap1': 'Tarde de piscina & jardim',
+        'gallery.loc1': 'Luz dourada',
+        'gallery.cap2': 'Brinde ao cair da noite',
+        'gallery.loc2': 'Entre amigos',
 
         'contact.kicker': 'HORECA & Contato',
         'contact.titleHtml': 'Leve o verão <span class="serif-italic">para o seu bar</span>',
@@ -556,20 +583,20 @@
           tag: 'Nº 01 — Receita Estrela',
           name: 'Huesillo Spritz',
           description:
-            'Borbulhante, leve e dourado. O ícone do fim de tarde na costa, onde o frescor do espumante eleva o perfume natural do huesillo.',
-          image: './assets/images/coctel-huesillo-spritz.png',
-          alt: 'Huesillo Spritz servido em taça de vinho com lâmina de huesillo e tomilho fresco sob luz de verão',
+            'Borbulhante, leve e dourado radiante. O ícone do fim de tarde na costa, onde o frescor do espumante eleva o perfume natural do huesillo.',
+          image: './assets/images/coctel-huesillo-spritz-real.jpg',
+          alt: 'Taça balão de Huesillo Spritz dourado luminoso com gelo cristalino, alecrim fresco e flor de lavanda',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '60 ml' },
             { item: 'Espumante Brut bem gelado', amount: '90 ml' },
             { item: 'Água com gás', amount: '30 ml' }
           ],
-          glass: 'Taça de vinho ampla com bastante gelo',
-          garnish: 'Lâmina fina de huesillo e ramo de tomilho fresco',
+          glass: 'Taça balão ou de vinho ampla com bastante gelo',
+          garnish: 'Ramo de alecrim fresco e flor de lavanda',
           steps: [
-            'Encha uma taça de vinho ampla com cubos grandes de gelo cristalino para resfriar o cristal.',
+            'Encha uma taça ampla com cubos grandes de gelo cristalino para resfriar o cristal.',
             'Sirva o Aperitivo de Huesillo, adicione o espumante Brut bem gelado e finalize com um toque de água com gás.',
-            'Misture suavemente com uma colher bailarina e decore com lâmina de huesillo e tomilho fresco.'
+            'Misture suavemente com uma colher bailarina e decore com alecrim fresco e flor de lavanda.'
           ]
         },
         {
@@ -578,20 +605,20 @@
           tag: 'Nº 02 — Fresco & Botânico',
           name: 'Huesillo Tonic',
           description:
-            'Leve, seco e refrescante. O amargor elegante da água tônica seca realça a fruta limpa sem ofuscar sua maciez solar.',
-          image: './assets/images/coctel-huesillo-tonic.png',
-          alt: 'Huesillo Tonic em taça balão com borbulhas douradas, gelo cristalino, tomilho e lâmina de huesillo',
+            'Leve, seco e refrescante. O amargor elegante da água tônica seca realça a fruta limpa e o dourado límpido do aperitivo.',
+          image: './assets/images/coctel-huesillo-tonic-real.jpg',
+          alt: 'Taça de Huesillo Tonic dourado claro com borbulhas finas e gelo cristalino sob luz de verão',
           ingredients: [
             { item: 'Aperitivo de Huesillo', amount: '60 ml' },
             { item: 'Água tônica seca bem gelada', amount: '120 ml' },
-            { item: 'Casca de grapefruit rosa', amount: '1 twist' }
+            { item: 'Casca de grapefruit ou limão', amount: '1 twist' }
           ],
           glass: 'Taça balão grande com gelo compacto',
-          garnish: 'Lâmina de huesillo, tomilho fresco e aroma de grapefruit',
+          garnish: 'Aroma de casca cítrica fresca ou ramo de alecrim',
           steps: [
             'Complete uma taça balão com cubos grandes de gelo sólido e gire delicadamente para gelar.',
             'Sirva o Aperitivo de Huesillo e despeje a tônica devagar pela lateral interna para preservar a carbonatação.',
-            'Perfume com os óleos da casca de grapefruit e finalize com tomilho e uma lâmina de huesillo.'
+            'Perfume com os óleos da casca cítrica fresca sobre a taça e sirva imediatamente.'
           ]
         },
         {
@@ -625,7 +652,7 @@
           tag: 'Nº 04 — Puro & Mineral',
           name: 'On the Rocks',
           description:
-            'A forma mais honesta de apreciar 100% huesillo. Sem artifícios: apenas gelo límpido, cristal lapidado e a luz âmbar de Pupuya.',
+            'A forma mais honesta de apreciar 100% huesillo. Sem artifícios: apenas gelo límpido, cristal lapidado e a luz dourada de Pupuya.',
           image: './assets/images/coctel-en-las-rocas.png',
           alt: 'Aperitivo de Huesillo puro em copo baixo de cristal lapidado com esfera de gelo cristalino',
           ingredients: [
@@ -675,14 +702,14 @@
         'hero.cta': 'Открыть аперитив',
         'hero.cardKicker': 'Фирменный рецепт',
         'hero.cardTitle': 'Huesillo Spritz',
-        'hero.cardMeta': 'Игристое · Уэсильо · Тимьян',
+        'hero.cardMeta': 'Игристое · Уэсильо · Розмарин',
 
-        'purity.capLeft': 'Золотой час',
+        'purity.capLeft': 'Оригинальный и натуральный · 750 мл',
         'purity.capRight': '100% натуральный фрукт',
         'purity.kicker': 'Аперитив из уэсильо — Ovando Cid',
         'purity.titleHtml': 'Только уэсильо. <span class="serif-italic">Ничего лишнего.</span>',
         'purity.p1Html':
-          'Рождённый под летним солнцем, наш аперитив создаётся исключительно из <strong>отборного настоящего уэсильо</strong> (вяленого чилийского персика), бережно сохраняя его свежую сладость, яркий аромат и природный янтарный оттенок.',
+          'Рождённый под летним солнцем, наш аперитив создаётся исключительно из <strong>отборного настоящего уэсильо</strong> (вяленого чилийского персика), бережно сохраняя его свежую сладость, яркий аромат и природный сияющий золотистый оттенок.',
         'purity.p2Html':
           '<strong>Без красителей и ароматизаторов.</strong> Мы убрали всё лишнее, чтобы раскрыть лёгкий, изысканный и современный аперитив для закатных встреч у океана или на летней террасе.',
         'purity.quote':
@@ -692,7 +719,7 @@
         'purity.l2Label': 'Без добавок',
         'purity.l2Value': 'Без красителей и ароматизаторов',
         'purity.l3Label': 'Характер',
-        'purity.l3Value': 'Фруктовый и летний',
+        'purity.l3Value': 'Золотистый и летний',
 
         'cocktails.kicker': 'Ритуал аперитива',
         'cocktails.title': 'Коктейльная карта',
@@ -721,6 +748,15 @@
         'ribbon.1': '100% настоящий уэсильо',
         'ribbon.2': 'Без красителей · Без ароматизаторов',
         'ribbon.3': 'Создано в Пупуйе домом Ovando Cid',
+
+        'gallery.kicker': 'Летние мгновения',
+        'gallery.titleHtml': 'От полуденного солнца <span class="serif-italic">до сумерек</span>',
+        'gallery.note':
+          'Его сияющий золотой оттенок рождён самой природой фрукта и сопровождает каждый неспешный вечер.',
+        'gallery.cap1': 'У бассейна и в саду',
+        'gallery.loc1': 'Золотой свет',
+        'gallery.cap2': 'Вечерний тост',
+        'gallery.loc2': 'В кругу друзей',
 
         'contact.kicker': 'HORECA и контакты',
         'contact.titleHtml': 'Привнесите лето <span class="serif-italic">в ваш бар</span>',
@@ -768,20 +804,20 @@
           tag: '№ 01 — Фирменный рецепт',
           name: 'Huesillo Spritz',
           description:
-            'Игристый, воздушный и золотистый. Символ заката на побережье, где свежесть сухого игристого раскрывает природный аромат уэсильо.',
-          image: './assets/images/coctel-huesillo-spritz.png',
-          alt: 'Коктейль Huesillo Spritz в винном бокале с ломтиком уэсильо и свежим тимьяном',
+            'Игристый, воздушный и сияюще-золотой. Символ заката на побережье, где свежесть сухого игристого раскрывает природный аромат уэсильо.',
+          image: './assets/images/coctel-huesillo-spritz-real.jpg',
+          alt: 'Сияющий золотистый коктейль Huesillo Spritz в бокале балун со льдом, розмарином и лавандой',
           ingredients: [
             { item: 'Аперитив из уэсильо', amount: '60 мл' },
             { item: 'Охлаждённое игристое Brut', amount: '90 мл' },
             { item: 'Газированная вода', amount: '30 мл' }
           ],
-          glass: 'Большой винный бокал с крупным льдом',
-          garnish: 'Тонкий ломтик уэсильо и веточка свежего тимьяна',
+          glass: 'Большой бокал балун или винный бокал с крупным льдом',
+          garnish: 'Веточка свежего розмарина и цветок лаванды',
           steps: [
-            'Наполните широкий винный бокал крупными кубиками кристального льда.',
+            'Наполните широкий бокал крупными кубиками кристального льда.',
             'Налейте аперитив из уэсильо, добавьте хорошо охлаждённое игристое Brut и завершите всплеском содовой.',
-            'Аккуратно перемешайте барной ложкой и украсьте ломтиком уэсильо и свежим тимьяном.'
+            'Аккуратно перемешайте барной ложкой и украсьте веточкой розмарина и цветком лаванды.'
           ]
         },
         {
@@ -790,20 +826,20 @@
           tag: '№ 02 — Свежий и ботанический',
           name: 'Huesillo Tonic',
           description:
-            'Лёгкий, сухой и искристый. Благородная горчинка сухого тоника подчёркивает чистоту фрукта, сохраняя его летнюю мягкость.',
-          image: './assets/images/coctel-huesillo-tonic.png',
-          alt: 'Коктейль Huesillo Tonic в бокале балун со льдом, тимьяном и ломтиком уэсильо',
+            'Лёгкий, сухой и искристый. Благородная горчинка сухого тоника подчёркивает чистоту фрукта и прозрачный золотой цвет напитка.',
+          image: './assets/images/coctel-huesillo-tonic-real.jpg',
+          alt: 'Светло-золотистый коктейль Huesillo Tonic со льдом и тонкими пузырьками в солнечном свете',
           ingredients: [
             { item: 'Аперитив из уэсильо', amount: '60 мл' },
             { item: 'Охлаждённый сухой тоник', amount: '120 мл' },
-            { item: 'Цедра розового грейпфрута', amount: '1 твист' }
+            { item: 'Цедра грейпфрута или лимона', amount: '1 твист' }
           ],
           glass: 'Большой бокал балун с плотным льдом',
-          garnish: 'Ломтик уэсильо, свежий тимьян и эфирные масла грейпфрута',
+          garnish: 'Эфирные масла свежей цитрусовой цедры или веточка розмарина',
           steps: [
             'Заполните бокал балун крупным льдом и слегка прокрутите, чтобы охладить стенки.',
             'Влейте аперитив из уэсильо и аккуратно добавьте сухой тоник по стенке бокала, сохраняя тонкую газацию.',
-            'Сбрызните коктейль маслами цедры розового грейпфрута, украсьте тимьяном и ломтиком уэсильо.'
+            'Сбрызните коктейль маслами свежей цитрусовой цедры и сразу подавайте.'
           ]
         },
         {
@@ -837,7 +873,7 @@
           tag: '№ 04 — Чистый и минеральный',
           name: 'Со льдом',
           description:
-            'Самый честный способ почувствовать 100% уэсильо. Ничего лишнего: только прохлада, гранёный хрусталь и тёплый янтарный свет Пупуйи.',
+            'Самый честный способ почувствовать 100% уэсильо. Ничего лишнего: только прохлада, гранёный хрусталь и тёплый золотой свет Пупуйи.',
           image: './assets/images/coctel-en-las-rocas.png',
           alt: 'Аперитив из уэсильо в хрустальном бокале рокс с ледяной сферой в золотых лучах солнца',
           ingredients: [
