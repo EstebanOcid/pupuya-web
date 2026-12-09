@@ -5,21 +5,21 @@
    ========================================================================== */
 
 :root {
-  /* Paleta Oficial Extraída de la Etiqueta & Envoltura */
+  /* Paleta Oficial Armonizada con el Color Dorado Real del Aperitivo y la Etiqueta */
   --color-ivory: #FAF8F5;          /* Lienzo editorial marfil puro */
-  --color-parchment: #F4EAD9;      /* Pergamino suave de la etiqueta */
-  --color-parchment-deep: #EED3AC; /* Pergamino dorado central de la etiqueta */
-  --color-coral: #E7602D;          /* Naranja huesillo sol (acento vibrante de la envoltura) */
-  --color-coral-deep: #C54B1D;     /* Terracota cálido para hover y bloques con alto contraste */
+  --color-parchment: #F4EDE1;      /* Pergamino suave de la etiqueta */
+  --color-parchment-deep: #EED3AC; /* Dorado champaña central de la etiqueta */
+  --color-coral: #C6922B;          /* Dorado Sol Huesillo (armonizado con el color real del licor) */
+  --color-coral-deep: #A27117;     /* Dorado miel tostado para hover y alto contraste sobre marfil */
   --color-palm: #22362A;           /* Verde palma botánico profundo de la envoltura */
   --color-palm-deep: #17251D;      /* Verde nocturno para Age Gate y Footer */
-  --color-pacific: #427297;        /* Azul costa Pupuya de las hojas botánicas */
+  --color-pacific: #2B516C;        /* Azul Pacífico costa Pupuya (hojas azules de la etiqueta y mar) */
   --color-pacific-light: #61A5CC;  /* Azul cielo de verano */
-  --color-gold: #B9864A;           /* Oro bronce de los rayos Art Déco y caligrafía Pupuya */
-  --color-gold-dark: #8E602A;      /* Oro oscuro para máxima legibilidad sobre marfil */
+  --color-gold: #C29547;           /* Oro bronce de los rayos Art Déco y logo Pupuya */
+  --color-gold-dark: #8C6521;      /* Oro oscuro para máxima legibilidad sobre marfil */
   --color-ink: #1F1912;            /* Tinta espresso de la tipografía de la etiqueta */
   --color-ink-muted: #5C5044;      /* Tinta editorial secundaria */
-  --color-rule: rgba(185, 134, 74, 0.34);
+  --color-rule: rgba(194, 149, 71, 0.34);
   --color-rule-ink: rgba(31, 25, 18, 0.14);
 
   /* Tipografía de Revista (incluye Cormorant SC para soporte cirílico elegante en ruso) */
@@ -369,14 +369,15 @@ button {
 }
 
 .btn--coral {
-  background-color: var(--color-coral);
-  color: var(--color-ivory);
-  border: 1px solid var(--color-coral);
+  background-color: #D4A13B;
+  color: var(--color-palm-deep);
+  border: 1px solid #D4A13B;
+  font-weight: 500;
 }
 
 .btn--coral:hover {
-  background-color: var(--color-coral-deep);
-  border-color: var(--color-coral-deep);
+  background-color: #E3B554;
+  border-color: #E3B554;
 }
 
 .btn--ghost-light {
@@ -1374,7 +1375,7 @@ button {
   padding: 2.5rem;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 42%, rgba(231, 96, 45, 0.08), transparent 62%),
+    radial-gradient(circle at 50% 42%, rgba(198, 146, 43, 0.09), transparent 62%),
     var(--color-ivory);
   border: 1px solid rgba(185, 134, 74, 0.55);
 }
@@ -1597,7 +1598,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   width: 100%;
-  background-color: var(--color-coral-deep);
+  background-color: var(--color-pacific);
   color: var(--color-ivory);
 }
 
@@ -1621,33 +1622,33 @@ button {
   object-position: center 22%;
 }
 
-/* Bloque de color vibrante tomado de la envoltura con sutil acento azul costa y marco 1px */
+/* Bloque de color Azul Pacífico Pupuya tomado de las hojas azules de la etiqueta, en armonía con el mar y el licor dorado */
 .origin__panel {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(4rem, 8vw, 6.5rem) clamp(2rem, 6vw, 5.5rem);
-  background-color: #C94D1E;
+  background-color: var(--color-pacific);
 }
 
 .origin__inner-frame {
   position: relative;
   padding: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 4vw, 3.25rem);
-  border: 1px solid rgba(244, 234, 217, 0.42);
+  border: 1px solid rgba(238, 211, 172, 0.45);
 }
 
 .origin__inner-frame::before {
   content: '';
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(244, 234, 217, 0.18);
+  border: 1px solid rgba(238, 211, 172, 0.2);
   pointer-events: none;
 }
 
 .origin__sunburst {
   color: var(--color-parchment-deep);
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .origin__kicker {
@@ -1679,7 +1680,7 @@ button {
 .origin__signature {
   margin-top: 2.25rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(244, 234, 217, 0.34);
+  border-top: 1px solid rgba(238, 211, 172, 0.34);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -1702,13 +1703,13 @@ button {
   color: var(--color-ivory);
 }
 
-/* Franja sutil Azul Costa Pupuya (homenaje a los tonos azules del papel botánico) */
+/* Franja botánica Verde Palma Profundo separando el bloque Pacífico de la galería */
 .coastal-ribbon {
-  background-color: var(--color-pacific);
+  background-color: var(--color-palm);
   color: var(--color-ivory);
   padding: 1.15rem 0;
-  border-top: 1px solid rgba(250, 248, 245, 0.18);
-  border-bottom: 1px solid rgba(250, 248, 245, 0.18);
+  border-top: 1px solid rgba(238, 211, 172, 0.22);
+  border-bottom: 1px solid rgba(238, 211, 172, 0.22);
 }
 
 .coastal-ribbon__inner {
