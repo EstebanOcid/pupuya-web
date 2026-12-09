@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=11" />
+  <link rel="stylesheet" href="./css/styles.css?v=12" />
 </head>
 <body>
   <!-- ======================================================================
@@ -384,12 +384,27 @@
           aria-labelledby="tab-spritz"
           aria-live="polite"
         >
-          <div id="cocktail-media" class="cocktail-stage__media">
-            <img
-              src="./assets/images/coctel-huesillo-spritz-real.jpg"
-              alt="Pupuya Spritz"
-              class="cocktail-stage__img"
-            />
+          <div class="cocktail-stage__visual">
+            <div id="cocktail-media" class="cocktail-stage__media">
+              <img
+                src="./assets/images/coctel-huesillo-spritz-real.jpg"
+                alt="Pupuya Spritz"
+                class="cocktail-stage__img"
+              />
+            </div>
+
+            <div class="cocktail-swipe-bar" aria-label="Indicador de receta">
+              <span class="cocktail-swipe-hint">
+                <span aria-hidden="true">&larr;</span>
+                <span data-i18n="cocktails.swipeHint">Desliza para explorar</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+              <div class="cocktail-dots" role="group" aria-label="Recetas">
+                <button type="button" class="cocktail-dot is-active" data-cocktail-idx="0" aria-label="01"></button>
+                <button type="button" class="cocktail-dot" data-cocktail-idx="1" aria-label="02"></button>
+                <button type="button" class="cocktail-dot" data-cocktail-idx="2" aria-label="03"></button>
+              </div>
+            </div>
           </div>
 
           <div class="cocktail-spec">
@@ -798,7 +813,7 @@
       if (m) m.classList.add('is-shown');
     };
   </script>
-  <script src="./js/i18n.js?v=11"></script>
-  <script src="./js/main.js?v=11"></script>
+  <script src="./js/i18n.js?v=12"></script>
+  <script src="./js/main.js?v=12"></script>
 </body>
 </html>

@@ -71,6 +71,7 @@
         'cocktails.steps': 'Preparación',
         'cocktails.prev': 'Anterior',
         'cocktails.next': 'Siguiente',
+        'cocktails.swipeHint': 'Desliza para explorar',
 
         'origin.kicker': 'Origen · Costa de Pupuya, Chile',
         'origin.titleHtml': 'Brisa del Pacífico, <span class="serif-italic">sello Ovando Cid</span>',
@@ -270,6 +271,7 @@
         'cocktails.steps': 'Method',
         'cocktails.prev': 'Previous',
         'cocktails.next': 'Next',
+        'cocktails.swipeHint': 'Swipe to explore',
 
         'origin.kicker': 'Origin · Pupuya Coast, Chile',
         'origin.titleHtml': 'Pacific Breeze, <span class="serif-italic">Ovando Cid Craft</span>',
@@ -469,6 +471,7 @@
         'cocktails.steps': 'Modo de Preparo',
         'cocktails.prev': 'Anterior',
         'cocktails.next': 'Próximo',
+        'cocktails.swipeHint': 'Deslize para explorar',
 
         'origin.kicker': 'Origem · Costa de Pupuya, Chile',
         'origin.titleHtml': 'Brisa do Pacífico, <span class="serif-italic">assinatura Ovando Cid</span>',
@@ -668,6 +671,7 @@
         'cocktails.steps': 'Приготовление',
         'cocktails.prev': 'Назад',
         'cocktails.next': 'Далее',
+        'cocktails.swipeHint': 'Смахните для просмотра',
 
         'origin.kicker': 'Происхождение · Побережье Пупуйи, Чили',
         'origin.titleHtml': 'Бриз Тихого океана, <span class="serif-italic">почерк Ovando Cid</span>',

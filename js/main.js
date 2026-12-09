@@ -275,6 +275,7 @@
     const prevBtn = document.getElementById('cocktail-prev');
     const nextBtn = document.getElementById('cocktail-next');
     const tabs = Array.from(document.querySelectorAll('.cocktail-tab'));
+    const dots = Array.from(document.querySelectorAll('.cocktail-dot'));
     const heroCard = document.getElementById('hero-spritz-card');
 
     if (!stage || tabs.length === 0) return;
@@ -293,6 +294,7 @@
             src="${cocktail.image}"
             alt="${cocktail.alt}"
             class="cocktail-stage__img"
+            draggable="false"
           />
         `;
       }
@@ -349,12 +351,15 @@
       stage.setAttribute('aria-labelledby', `tab-${cocktail.id}`);
     };
 
-    const selectCocktail = (index, animate = true) => {
+    const selectCocktail = (index, animate = true, direction = null) => {
       const list = getCocktails();
       if (!list.length) return;
 
       const normalized = (index + list.length) % list.length;
       if (normalized === currentCocktailIndex && animate) return;
+
+      const inferredDir =
+        direction || (normalized > currentCocktailIndex ? 'next' : 'prev');
 
       currentCocktailIndex = normalized;
       const activeId = list[currentCocktailIndex].id;
@@ -363,6 +368,13 @@
         const isActive = tab.dataset.cocktail === activeId;
         tab.classList.toggle('is-active', isActive);
         tab.setAttribute('aria-selected', String(isActive));
+        if (isActive && animate && typeof tab.scrollIntoView === 'function') {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === currentCocktailIndex);
       });
 
       if (!animate) {
@@ -370,12 +382,16 @@
         return;
       }
 
+      const animClass =
+        inferredDir === 'prev' ? 'is-transitioning-prev' : 'is-transitioning-next';
+
       window.clearTimeout(switchTimer);
-      stage.classList.add('is-transitioning');
+      stage.classList.remove('is-transitioning', 'is-transitioning-next', 'is-transitioning-prev');
+      stage.classList.add(animClass);
       switchTimer = window.setTimeout(() => {
         updateDOM(currentCocktailIndex);
-        stage.classList.remove('is-transitioning');
-      }, 210);
+        stage.classList.remove(animClass);
+      }, 200);
     };
 
     rerenderCocktail = selectCocktail;
@@ -387,18 +403,84 @@
           e.preventDefault();
           const next = (idx + 1) % tabs.length;
           tabs[next].focus();
-          selectCocktail(next, true);
+          selectCocktail(next, true, 'next');
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           const prev = (idx - 1 + tabs.length) % tabs.length;
           tabs[prev].focus();
-          selectCocktail(prev, true);
+          selectCocktail(prev, true, 'prev');
         }
       });
     });
 
-    if (prevBtn) prevBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex - 1, true));
-    if (nextBtn) nextBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex + 1, true));
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-cocktail-idx'));
+        if (!Number.isNaN(idx)) selectCocktail(idx, true);
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex - 1, true, 'prev'));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex + 1, true, 'next'));
+
+    // Gesto táctil (swipe horizontal en móvil/tablet sobre toda la ficha del cóctel)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchTracking = false;
+
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchTracking = true;
+      },
+      { passive: true }
+    );
+
+    stage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!touchTracking || !e.changedTouches || !e.changedTouches.length) return;
+        touchTracking = false;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        // Solo activar si el desplazamiento es claramente horizontal (no interfiere con el scroll vertical)
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) {
+            selectCocktail(currentCocktailIndex + 1, true, 'next');
+          } else {
+            selectCocktail(currentCocktailIndex - 1, true, 'prev');
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    // Arrastre horizontal opcional con mouse sobre la fotografía del cóctel en escritorio
+    let dragStartX = 0;
+    let isDragging = false;
+
+    mediaEl.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      dragStartX = e.clientX;
+      isDragging = true;
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) >= 48) {
+        if (dx < 0) {
+          selectCocktail(currentCocktailIndex + 1, true, 'next');
+        } else {
+          selectCocktail(currentCocktailIndex - 1, true, 'prev');
+        }
+      }
+    });
 
     if (heroCard) {
       heroCard.addEventListener('click', (e) => {
