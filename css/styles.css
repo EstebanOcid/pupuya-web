@@ -22,10 +22,10 @@
   --color-rule: rgba(185, 134, 74, 0.34);
   --color-rule-ink: rgba(31, 25, 18, 0.14);
 
-  /* Tipografía de Revista */
-  --font-display: 'Cinzel', 'Didot', 'Bodoni 72', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  --font-serif: 'Cormorant Garamond', 'Baskerville', 'Hoefler Text', 'Palatino Linotype', Georgia, serif;
-  --font-sans: 'Jost', 'Futura', 'Avenir Next', 'Century Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Tipografía de Revista (incluye Cormorant SC para soporte cirílico elegante en ruso) */
+  --font-display: 'Cinzel', 'Cormorant SC', 'Cormorant Garamond', 'Didot', 'Palatino Linotype', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Baskerville', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Jost', 'Futura', 'Avenir Next', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Ritmo & Espaciado Editorial */
   --container-max: 1320px;
@@ -37,6 +37,10 @@
   --transition-fast: 260ms var(--ease-editorial);
   --transition-med: 520ms var(--ease-editorial);
   --transition-slow: 820ms var(--ease-editorial);
+}
+
+html[lang="ru"] {
+  --font-display: 'Cormorant SC', 'Cormorant Garamond', Georgia, serif;
 }
 
 /* ==========================================================================
@@ -566,6 +570,87 @@ button {
 .site-nav__link:hover::after,
 .site-nav__link.is-active::after {
   transform: scaleX(1);
+}
+
+/* Selector editorial de idioma (ES · EN · PT · RU) — sin banderas ni cajas */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang-switch--header {
+  display: none;
+  padding-left: 1.5rem;
+  border-left: 1px solid rgba(238, 211, 172, 0.38);
+}
+
+@media (min-width: 900px) {
+  .lang-switch--header {
+    display: inline-flex;
+  }
+}
+
+.site-header.is-scrolled .lang-switch--header {
+  border-left-color: rgba(185, 134, 74, 0.35);
+}
+
+.lang-switch--gate {
+  position: relative;
+  z-index: 3;
+  justify-content: center;
+  margin-bottom: 1.85rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(200, 170, 102, 0.25);
+}
+
+.lang-switch--drawer {
+  margin-top: 2rem;
+  gap: 1.25rem;
+}
+
+.lang-switch__btn {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.2rem 0 0.28rem;
+  color: currentColor;
+  opacity: 0.56;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-switch__btn:hover {
+  opacity: 0.95;
+}
+
+.lang-switch__btn.is-active {
+  opacity: 1;
+}
+
+.lang-switch__btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-fast);
+}
+
+.lang-switch__btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.4vw, 2.25rem);
 }
 
 /* Botón menú móvil minimalista (2 líneas finas) */

@@ -9,15 +9,15 @@
     content="Aperitivo de Huesillo elaborado artesanalmente en Pupuya por Ovando Cid. 100% huesillo real, sin colorantes, sin saborizantes. Descubre nuestra carta de cócteles de verano."
   />
 
-  <!-- Tipografía Editorial Art Déco: Cinzel, Cormorant Garamond y Jost -->
+  <!-- Tipografía Editorial Art Déco: Cinzel, Cormorant SC (cirílico), Cormorant Garamond y Jost -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+SC:wght@400;500&family=Jost:wght@300;400;500&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./css/styles.css?v=2" />
+  <link rel="stylesheet" href="./css/styles.css?v=3" />
 </head>
 <body>
   <!-- ======================================================================
@@ -25,7 +25,6 @@
        ====================================================================== -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
-      <!-- Rayo solar de esquina 1px, inspirado directamente en las 4 esquinas de la etiqueta -->
       <symbol id="sunburst-corner" viewBox="0 0 48 48">
         <path
           d="M2 2 L16 2 M2 2 L2 16 M2 2 L15 7 M2 2 L13 13 M2 2 L7 15"
@@ -49,7 +48,6 @@
         />
       </symbol>
 
-      <!-- Ilustración lineal mínima de copa coupe para el placeholder de Huesillo Sour -->
       <symbol id="coupe-outline" viewBox="0 0 120 176">
         <path
           d="M16 34 C16 74 36 92 60 92 C84 92 104 74 104 34 Z"
@@ -67,7 +65,6 @@
 
   <!-- ======================================================================
        1. AGE GATE (+18)
-       Persistencia vía localStorage ('ovandocid_age_verified')
        ====================================================================== -->
   <div
     id="age-gate"
@@ -82,18 +79,26 @@
       <svg class="deco-sunburst deco-sunburst--bl" aria-hidden="true"><use href="#sunburst-corner" /></svg>
       <svg class="deco-sunburst deco-sunburst--br" aria-hidden="true"><use href="#sunburst-corner" /></svg>
 
+      <!-- Selector de idioma en Age Gate -->
+      <div class="lang-switch lang-switch--gate" role="group" aria-label="Language / Idioma">
+        <button type="button" class="lang-switch__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+
       <div class="age-gate__crest">
         <img
           src="./assets/images/logo-pupuya-light.png"
           alt="Pupuya"
           class="age-gate__logo"
         />
-        <span class="age-gate__brand">Aperitivo de Huesillo</span>
-        <span class="age-gate__house">Ovando Cid</span>
+        <span class="age-gate__brand" data-i18n="age.brand">Aperitivo de Huesillo</span>
+        <span class="age-gate__house" data-i18n="age.house">Ovando Cid</span>
       </div>
 
-      <h2 id="age-gate-title" class="age-gate__title">Bienvenido al verano</h2>
-      <p class="age-gate__text">
+      <h2 id="age-gate-title" class="age-gate__title" data-i18n="age.title">Bienvenido al verano</h2>
+      <p class="age-gate__text" data-i18n="age.text">
         Para entrar y descubrir nuestro Aperitivo de Huesillo, confírmanos que tienes edad legal para consumir alcohol en Chile (+18).
       </p>
 
@@ -102,6 +107,7 @@
           id="age-confirm-btn"
           type="button"
           class="btn btn--coral"
+          data-i18n="age.confirm"
           onclick="window.ovandoConfirmAge && window.ovandoConfirmAge()"
         >
           Sí, soy mayor de 18
@@ -110,17 +116,18 @@
           id="age-deny-btn"
           type="button"
           class="btn btn--ghost-light"
+          data-i18n="age.deny"
           onclick="window.ovandoDenyAge && window.ovandoDenyAge()"
         >
           No todavía
         </button>
       </div>
 
-      <p id="age-denied-msg" class="age-gate__denied" role="status" aria-live="polite">
+      <p id="age-denied-msg" class="age-gate__denied" role="status" aria-live="polite" data-i18n="age.denied">
         Te esperamos cuando llegue el momento. Mientras tanto, disfruta del sol de Pupuya con calma.
       </p>
 
-      <p class="age-gate__legal">Consumo responsable · Pupuya, Chile</p>
+      <p class="age-gate__legal" data-i18n="age.legal">Consumo responsable · Pupuya, Chile</p>
     </div>
   </div>
 
@@ -129,7 +136,7 @@
        ====================================================================== -->
   <header id="site-header" class="site-header">
     <div class="container site-header__inner">
-      <a href="#inicio" class="brand-mark" aria-label="Pupuya — Aperitivo de Huesillo por Ovando Cid, inicio">
+      <a href="#inicio" class="brand-mark" aria-label="Pupuya — Aperitivo de Huesillo por Ovando Cid">
         <span class="brand-mark__logo-wrap">
           <img
             src="./assets/images/logo-pupuya-light.png"
@@ -144,49 +151,66 @@
           />
         </span>
         <span class="brand-mark__text">
-          <span class="brand-mark__main">Aperitivo de Huesillo</span>
-          <span class="brand-mark__sub">Ovando Cid · Chile</span>
+          <span class="brand-mark__main" data-i18n="header.main">Aperitivo de Huesillo</span>
+          <span class="brand-mark__sub" data-i18n="header.sub">Ovando Cid · Chile</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Navegación principal">
-        <a href="#el-aperitivo" class="site-nav__link">El Aperitivo</a>
-        <a href="#carta-cocteles" class="site-nav__link">Carta de Cócteles</a>
-        <a href="#origen" class="site-nav__link">Origen</a>
-        <a href="#contacto" class="site-nav__link">Contacto</a>
-      </nav>
+      <div class="site-header__actions">
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="#el-aperitivo" class="site-nav__link" data-i18n="nav.aperitivo">El Aperitivo</a>
+          <a href="#carta-cocteles" class="site-nav__link" data-i18n="nav.cocktails">Carta de Cócteles</a>
+          <a href="#origen" class="site-nav__link" data-i18n="nav.origin">Origen</a>
+          <a href="#contacto" class="site-nav__link" data-i18n="nav.contact">Contacto</a>
+        </nav>
 
-      <button
-        id="menu-toggle"
-        type="button"
-        class="menu-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-drawer"
-        aria-label="Abrir menú"
-      >
-        <span class="menu-toggle__line"></span>
-        <span class="menu-toggle__line"></span>
-      </button>
+        <!-- Selector editorial de idioma en Header (ES · EN · PT · RU) -->
+        <div class="lang-switch lang-switch--header" role="group" aria-label="Language / Idioma">
+          <button type="button" class="lang-switch__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="false">PT</button>
+          <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Menu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Menú Móvil Editorial -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <nav class="mobile-drawer__nav" aria-label="Navegación móvil">
-      <a href="#el-aperitivo" class="mobile-drawer__link">El Aperitivo</a>
-      <a href="#carta-cocteles" class="mobile-drawer__link">Carta de Cócteles</a>
-      <a href="#origen" class="mobile-drawer__link">Origen</a>
-      <a href="#contacto" class="mobile-drawer__link">Contacto</a>
+      <a href="#el-aperitivo" class="mobile-drawer__link" data-i18n="nav.aperitivo">El Aperitivo</a>
+      <a href="#carta-cocteles" class="mobile-drawer__link" data-i18n="nav.cocktails">Carta de Cócteles</a>
+      <a href="#origen" class="mobile-drawer__link" data-i18n="nav.origin">Origen</a>
+      <a href="#contacto" class="mobile-drawer__link" data-i18n="nav.contact">Contacto</a>
     </nav>
-    <p class="mobile-drawer__foot">Aperitivo de Huesillo · Ovando Cid · Pupuya</p>
+
+    <div class="lang-switch lang-switch--drawer" role="group" aria-label="Language / Idioma">
+      <button type="button" class="lang-switch__btn is-active" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-switch__btn" data-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" class="lang-switch__btn" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+
+    <p class="mobile-drawer__foot" data-i18n="drawer.foot">Aperitivo de Huesillo · Ovando Cid · Pupuya</p>
   </div>
 
   <main id="inicio">
     <!-- ====================================================================
          3. HERO EDITORIAL FULL-SCREEN (100vh)
-         Fotografía luminosa protagonista + Titular izquierdo + Tarjeta Spritz
          ==================================================================== -->
-    <section class="hero" aria-label="Presentación Aperitivo de Huesillo">
+    <section class="hero" aria-label="Aperitivo de Huesillo">
       <div class="hero__media">
         <img
           src="./assets/images/botella-hero.jpg"
@@ -201,39 +225,38 @@
 
       <div class="container hero__content">
         <div class="hero__editorial">
-          <span class="kicker kicker--light hero__kicker">Pupuya, Chile · Ovando Cid</span>
-          <h1 class="hero__title">
+          <span class="kicker kicker--light hero__kicker" data-i18n="hero.kicker">Pupuya, Chile · Ovando Cid</span>
+          <h1 class="hero__title" data-i18n-html="hero.titleHtml">
             El verano
             <span class="serif-italic">en estado</span>
             puro
           </h1>
-          <p class="hero__lead">
+          <p class="hero__lead" data-i18n="hero.lead">
             Aperitivo artesanal 100% huesillo. Dorado, luminoso y fiel a la fruta chilena en su expresión más limpia.
           </p>
           <a href="#el-aperitivo" class="hero__link">
-            Descubrir el aperitivo
+            <span data-i18n="hero.cta">Descubrir el aperitivo</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
 
-      <!-- Tarjeta Flotante de Receta — Estilo Aperol (esquina inferior derecha) -->
+      <!-- Tarjeta Flotante de Receta — Estilo Aperol -->
       <a
         href="#carta-cocteles"
         id="hero-spritz-card"
         class="hero-recipe-card"
         data-select-cocktail="spritz"
-        aria-label="Ir a la receta estrella Huesillo Spritz en la Carta de Cócteles"
       >
         <img
           src="./assets/images/coctel-huesillo-spritz.png"
-          alt="Copa de Huesillo Spritz con lámina de huesillo y tomillo fresco"
+          alt="Huesillo Spritz"
           class="hero-recipe-card__thumb"
         />
         <div class="hero-recipe-card__body">
-          <span class="hero-recipe-card__kicker">Receta Estrella</span>
-          <span class="hero-recipe-card__title">Huesillo Spritz</span>
-          <span class="hero-recipe-card__meta">Espumante · Huesillo · Tomillo</span>
+          <span class="hero-recipe-card__kicker" data-i18n="hero.cardKicker">Receta Estrella</span>
+          <span class="hero-recipe-card__title" data-i18n="hero.cardTitle">Huesillo Spritz</span>
+          <span class="hero-recipe-card__meta" data-i18n="hero.cardMeta">Espumante · Huesillo · Tomillo</span>
         </div>
         <div class="hero-recipe-card__cta" aria-hidden="true">
           <span>&rarr;</span>
@@ -242,7 +265,7 @@
     </section>
 
     <!-- ====================================================================
-         4. SECCIÓN EDITORIAL ASIMÉTRICA "100% HUESILLO" (Estilo St-Germain)
+         4. SECCIÓN EDITORIAL ASIMÉTRICA "100% HUESILLO"
          ==================================================================== -->
     <section id="el-aperitivo" class="purity">
       <div class="container">
@@ -255,42 +278,42 @@
               loading="lazy"
             />
             <figcaption class="purity__caption">
-              <span>La hora dorada</span>
-              <span>100% Fruta Real</span>
+              <span data-i18n="purity.capLeft">La hora dorada</span>
+              <span data-i18n="purity.capRight">100% Fruta Real</span>
             </figcaption>
           </figure>
 
           <div class="purity__content" data-reveal>
-            <span class="kicker purity__kicker">Aperitivo de Huesillo — Ovando Cid</span>
-            <h2 class="display-title purity__title">
+            <span class="kicker purity__kicker" data-i18n="purity.kicker">Aperitivo de Huesillo — Ovando Cid</span>
+            <h2 class="display-title purity__title" data-i18n-html="purity.titleHtml">
               Solo huesillo.
               <span class="serif-italic">Nada más.</span>
             </h2>
             <span class="gold-rule purity__rule" aria-hidden="true"></span>
 
-            <p class="purity__copy">
+            <p class="purity__copy" data-i18n-html="purity.p1Html">
               Nacido del sol de verano, nuestro aperitivo se elabora exclusivamente con <strong>huesillo real seleccionado</strong>, respetando intacta su dulzura fresca, su aroma vibrante y su color ámbar natural.
             </p>
-            <p class="purity__copy">
+            <p class="purity__copy" data-i18n-html="purity.p2Html">
               <strong>Sin colorantes, sin saborizantes.</strong> Despojamos al huesillo de cualquier artificio para revelar un aperitivo liviano, sofisticado y contemporáneo, pensado para abrir la tarde frente al mar o en terraza.
             </p>
 
-            <blockquote class="purity__manifesto">
+            <blockquote class="purity__manifesto" data-i18n="purity.quote">
               «La elegancia no está en añadir notas, sino en dejar que la fruta hable con toda su luz.»
             </blockquote>
 
             <dl class="purity__ledger">
               <div class="purity__ledger-item">
-                <dt class="purity__ledger-label">Pureza</dt>
-                <dd class="purity__ledger-value">100% Huesillo</dd>
+                <dt class="purity__ledger-label" data-i18n="purity.l1Label">Pureza</dt>
+                <dd class="purity__ledger-value" data-i18n="purity.l1Value">100% Huesillo</dd>
               </div>
               <div class="purity__ledger-item">
-                <dt class="purity__ledger-label">Sin añadidos</dt>
-                <dd class="purity__ledger-value">Sin colorantes, sin saborizantes</dd>
+                <dt class="purity__ledger-label" data-i18n="purity.l2Label">Sin añadidos</dt>
+                <dd class="purity__ledger-value" data-i18n="purity.l2Value">Sin colorantes, sin saborizantes</dd>
               </div>
               <div class="purity__ledger-item">
-                <dt class="purity__ledger-label">Carácter</dt>
-                <dd class="purity__ledger-value">Frutal y veraniego</dd>
+                <dt class="purity__ledger-label" data-i18n="purity.l3Label">Carácter</dt>
+                <dd class="purity__ledger-value" data-i18n="purity.l3Value">Frutal y veraniego</dd>
               </div>
             </dl>
           </div>
@@ -299,22 +322,21 @@
     </section>
 
     <!-- ====================================================================
-         5. CARTA DE CÓCTELES INTERACTIVA (Sección Estrella)
+         5. CARTA DE CÓCTELES INTERACTIVA
          ==================================================================== -->
     <section id="carta-cocteles" class="cocktails">
       <div class="container">
         <header class="cocktails__header" data-reveal>
           <div>
-            <span class="kicker">El Ritual del Aperitivo</span>
-            <h2 class="display-title cocktails__title">Carta de Cócteles</h2>
+            <span class="kicker" data-i18n="cocktails.kicker">El Ritual del Aperitivo</span>
+            <h2 class="display-title cocktails__title" data-i18n="cocktails.title">Carta de Cócteles</h2>
           </div>
-          <p class="cocktails__intro">
+          <p class="cocktails__intro" data-i18n="cocktails.intro">
             Cuatro formas precisas de servir el verano. Proporciones limpias y hielo generoso para acompañar el atardecer.
           </p>
         </header>
 
-        <!-- Selector de pestañas con subrayado fino 1px -->
-        <div class="cocktail-tabs" role="tablist" aria-label="Recetas con Aperitivo de Huesillo">
+        <div class="cocktail-tabs" role="tablist" aria-label="Recetas">
           <button
             type="button"
             class="cocktail-tab is-active"
@@ -325,7 +347,7 @@
             data-cocktail="spritz"
           >
             <span class="cocktail-tab__num">01</span>
-            <span>Huesillo Spritz</span>
+            <span data-i18n="cocktails.tab1">Huesillo Spritz</span>
           </button>
 
           <button
@@ -338,7 +360,7 @@
             data-cocktail="tonic"
           >
             <span class="cocktail-tab__num">02</span>
-            <span>Huesillo Tonic</span>
+            <span data-i18n="cocktails.tab2">Huesillo Tonic</span>
           </button>
 
           <button
@@ -351,7 +373,7 @@
             data-cocktail="sour"
           >
             <span class="cocktail-tab__num">03</span>
-            <span>Huesillo Sour</span>
+            <span data-i18n="cocktails.tab3">Huesillo Sour</span>
           </button>
 
           <button
@@ -364,18 +386,10 @@
             data-cocktail="rocas"
           >
             <span class="cocktail-tab__num">04</span>
-            <span>En las Rocas</span>
+            <span data-i18n="cocktails.tab4">En las Rocas</span>
           </button>
         </div>
 
-        <!-- Spread Editorial Dinámico del Cóctel -->
-        <!--
-          NOTA PARA REEMPLAZO DE FOTOGRAFÍAS DE CÓCTELES:
-          Las fotos activas se configuran en js/main.js dentro del arreglo COCKTAILS.
-          Para el cóctel "03 · Huesillo Sour" (actualmente con placeholder editorial 4/5),
-          basta con guardar la foto en assets/images/coctel-huesillo-sour.png
-          y asignar image: 'assets/images/coctel-huesillo-sour.png' en js/main.js.
-        -->
         <article
           id="cocktail-stage"
           class="cocktail-stage"
@@ -386,7 +400,7 @@
           <div id="cocktail-media" class="cocktail-stage__media">
             <img
               src="./assets/images/coctel-huesillo-spritz.png"
-              alt="Huesillo Spritz servido en copa de vino con lámina de huesillo deshidratado y tomillo fresco"
+              alt="Huesillo Spritz"
               class="cocktail-stage__img"
             />
           </div>
@@ -402,7 +416,7 @@
               Burbujeante, aéreo y dorado. El emblema de la tarde en la costa, donde la frescura del espumante eleva el perfume natural del huesillo.
             </p>
 
-            <h4 class="cocktail-spec__section-label">Proporciones</h4>
+            <h4 class="cocktail-spec__section-label" data-i18n="cocktails.ratios">Proporciones</h4>
             <ul id="cocktail-ingredients" class="cocktail-ingredients">
               <li class="cocktail-ingredients__row">
                 <span class="cocktail-ingredients__item">Aperitivo de Huesillo</span>
@@ -420,16 +434,16 @@
 
             <div class="cocktail-details">
               <div class="cocktail-details__group">
-                <span class="cocktail-details__label">Cristalería</span>
+                <span class="cocktail-details__label" data-i18n="cocktails.glass">Cristalería</span>
                 <span id="cocktail-glass" class="cocktail-details__value">Copa de vino amplia con abundante hielo</span>
               </div>
               <div class="cocktail-details__group">
-                <span class="cocktail-details__label">Garnish</span>
+                <span class="cocktail-details__label" data-i18n="cocktails.garnish">Garnish</span>
                 <span id="cocktail-garnish" class="cocktail-details__value">Lámina fina de huesillo y ramita de tomillo fresco</span>
               </div>
             </div>
 
-            <h4 class="cocktail-spec__section-label">Preparación</h4>
+            <h4 class="cocktail-spec__section-label" data-i18n="cocktails.steps">Preparación</h4>
             <ol id="cocktail-steps" class="cocktail-steps">
               <li class="cocktail-steps__item">
                 <span class="cocktail-steps__num">01</span>
@@ -448,11 +462,11 @@
             <div class="cocktail-pager">
               <button id="cocktail-prev" type="button" class="cocktail-pager__btn">
                 <span aria-hidden="true">&larr;</span>
-                <span>Anterior</span>
+                <span data-i18n="cocktails.prev">Anterior</span>
               </button>
               <span id="cocktail-count" class="cocktail-pager__count">01 / 04</span>
               <button id="cocktail-next" type="button" class="cocktail-pager__btn">
-                <span>Siguiente</span>
+                <span data-i18n="cocktails.next">Siguiente</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
             </div>
@@ -463,7 +477,6 @@
 
     <!-- ====================================================================
          6. BLOQUE DE ORIGEN (PUPUYA & OVANDO CID)
-         Fotografía luminosa costera + bloque de color vibrante de la etiqueta
          ==================================================================== -->
     <section id="origen" class="origin" aria-labelledby="origin-heading">
       <div class="origin__media">
@@ -482,62 +495,60 @@
           <svg class="deco-sunburst deco-sunburst--bl origin__sunburst" aria-hidden="true"><use href="#sunburst-corner" /></svg>
           <svg class="deco-sunburst deco-sunburst--br origin__sunburst" aria-hidden="true"><use href="#sunburst-corner" /></svg>
 
-          <span class="kicker origin__kicker">Origen · Costa de Pupuya, Chile</span>
-          <h2 id="origin-heading" class="display-title origin__title">
+          <span class="kicker origin__kicker" data-i18n="origin.kicker">Origen · Costa de Pupuya, Chile</span>
+          <h2 id="origin-heading" class="display-title origin__title" data-i18n-html="origin.titleHtml">
             Brisa del Pacífico,
             <span class="serif-italic">sello Ovando Cid</span>
           </h2>
 
-          <p class="origin__copy">
+          <p class="origin__copy" data-i18n-html="origin.p1Html">
             Elaborado en pequeños lotes en Pupuya, donde la luz limpia del litoral se encuentra con la calma de los valles costeros. En <strong>Ovando Cid</strong> trabajamos el tiempo sin apuro: maceración paciente, fruta entera y oficio artesanal.
           </p>
-          <p class="origin__copy">
+          <p class="origin__copy" data-i18n="origin.p2">
             Cada botella envuelta a mano rinde homenaje al color del verano chileno, trayendo a la mesa el gesto luminoso de compartir sin prisa frente al atardecer.
           </p>
 
           <div class="origin__signature">
-            <span class="origin__coords">34° 00&prime; S · 71° 53&prime; O — Pupuya</span>
-            <span class="origin__house-badge">Casa Ovando Cid</span>
+            <span class="origin__coords" data-i18n="origin.coords">34° 00&prime; S · 71° 53&prime; O — Pupuya</span>
+            <span class="origin__house-badge" data-i18n="origin.house">Casa Ovando Cid</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Franja sutil Azul Costa Pupuya (tomada de los azules de la envoltura botánica) -->
-    <aside class="coastal-ribbon" aria-label="Sello de pureza y origen">
+    <aside class="coastal-ribbon" aria-label="Origen y pureza">
       <div class="container coastal-ribbon__inner">
-        <span>100% Huesillo Real</span>
+        <span data-i18n="ribbon.1">100% Huesillo Real</span>
         <span class="coastal-ribbon__dot" aria-hidden="true"></span>
-        <span>Sin Colorantes · Sin Saborizantes</span>
+        <span data-i18n="ribbon.2">Sin Colorantes · Sin Saborizantes</span>
         <span class="coastal-ribbon__dot" aria-hidden="true"></span>
-        <span>Elaborado en Pupuya por Ovando Cid</span>
+        <span data-i18n="ribbon.3">Elaborado en Pupuya por Ovando Cid</span>
       </div>
     </aside>
 
     <!-- ====================================================================
          7. HORECA / CONTACTO
-         Formulario minimalista (solo línea inferior border-bottom)
          ==================================================================== -->
     <section id="contacto" class="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact__grid">
           <div data-reveal>
-            <span class="kicker">HORECA &amp; Contacto</span>
-            <h2 id="contact-heading" class="display-title contact__title">
+            <span class="kicker" data-i18n="contact.kicker">HORECA &amp; Contacto</span>
+            <h2 id="contact-heading" class="display-title contact__title" data-i18n-html="contact.titleHtml">
               Lleva el verano
               <span class="serif-italic">a tu barra</span>
             </h2>
-            <p class="contact__lead">
+            <p class="contact__lead" data-i18n="contact.lead">
               Trabajamos junto a bares de autor, restaurantes, hoteles boutique, matrimonios y amantes del buen aperitivo en todo Chile. Escríbenos para carta HORECA, degustaciones o pedidos directos.
             </p>
 
             <div class="contact__meta">
               <div>
-                <span class="contact__meta-label">Correo directo</span>
+                <span class="contact__meta-label" data-i18n="contact.emailLabel">Correo directo</span>
                 <a href="mailto:hola@ovandocid.cl" class="contact__meta-value">hola@ovandocid.cl</a>
               </div>
               <div>
-                <span class="contact__meta-label">Instagram</span>
+                <span class="contact__meta-label" data-i18n="contact.igLabel">Instagram</span>
                 <a
                   href="https://instagram.com/ovandocid"
                   target="_blank"
@@ -548,55 +559,57 @@
                 </a>
               </div>
               <div>
-                <span class="contact__meta-label">Casa Elaboradora</span>
-                <span class="contact__meta-value">Ovando Cid · Pupuya, Navidad, Chile</span>
+                <span class="contact__meta-label" data-i18n="contact.houseLabel">Casa Elaboradora</span>
+                <span class="contact__meta-value" data-i18n="contact.houseValue">Ovando Cid · Pupuya, Navidad, Chile</span>
               </div>
             </div>
           </div>
 
           <form id="contact-form" class="editorial-form" novalidate data-reveal>
             <fieldset style="border:0;">
-              <legend class="field__label" style="margin-bottom:0.85rem;">Tipo de consulta</legend>
+              <legend class="field__label" style="margin-bottom:0.85rem;" data-i18n="form.typeLegend">Tipo de consulta</legend>
               <div class="form-type-selector">
                 <label class="form-type-option">
-                  <input type="radio" name="tipo" value="HORECA (Bar / Restaurante)" checked />
+                  <input type="radio" name="tipo" value="Bar / Restaurante" data-type-key="horeca" checked />
                   <span class="form-type-option__box" aria-hidden="true"></span>
-                  <span>Bar / Restaurante</span>
+                  <span data-i18n="form.typeHoreca">Bar / Restaurante</span>
                 </label>
                 <label class="form-type-option">
-                  <input type="radio" name="tipo" value="Eventos &amp; Matrimonios" />
+                  <input type="radio" name="tipo" value="Eventos" data-type-key="events" />
                   <span class="form-type-option__box" aria-hidden="true"></span>
-                  <span>Eventos</span>
+                  <span data-i18n="form.typeEvents">Eventos</span>
                 </label>
                 <label class="form-type-option">
-                  <input type="radio" name="tipo" value="Cliente Particular" />
+                  <input type="radio" name="tipo" value="Particular" data-type-key="private" />
                   <span class="form-type-option__box" aria-hidden="true"></span>
-                  <span>Particular</span>
+                  <span data-i18n="form.typePrivate">Particular</span>
                 </label>
               </div>
             </fieldset>
 
             <div class="form-row">
               <div class="field">
-                <label for="contact-name" class="field__label">Nombre *</label>
+                <label for="contact-name" class="field__label" data-i18n="form.nameLabel">Nombre *</label>
                 <input
                   id="contact-name"
                   name="nombre"
                   type="text"
                   class="field__input"
                   placeholder="Tu nombre completo"
+                  data-i18n-placeholder="form.namePlaceholder"
                   required
                 />
               </div>
 
               <div class="field">
-                <label for="contact-email" class="field__label">Correo electrónico *</label>
+                <label for="contact-email" class="field__label" data-i18n="form.emailLabel">Correo electrónico *</label>
                 <input
                   id="contact-email"
                   name="email"
                   type="email"
                   class="field__input"
                   placeholder="nombre@tuempresa.cl"
+                  data-i18n-placeholder="form.emailPlaceholder"
                   required
                 />
               </div>
@@ -604,43 +617,46 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="contact-venue" class="field__label">Local, hotel o evento</label>
+                <label for="contact-venue" class="field__label" data-i18n="form.venueLabel">Local, hotel o evento</label>
                 <input
                   id="contact-venue"
                   name="local"
                   type="text"
                   class="field__input"
                   placeholder="Opcional"
+                  data-i18n-placeholder="form.venuePlaceholder"
                 />
               </div>
 
               <div class="field">
-                <label for="contact-city" class="field__label">Ciudad / Región</label>
+                <label for="contact-city" class="field__label" data-i18n="form.cityLabel">Ciudad / Región</label>
                 <input
                   id="contact-city"
                   name="ciudad"
                   type="text"
                   class="field__input"
                   placeholder="Ej. Santiago, Matanzas, Viña del Mar"
+                  data-i18n-placeholder="form.cityPlaceholder"
                 />
               </div>
             </div>
 
             <div class="field">
-              <label for="contact-message" class="field__label">Mensaje *</label>
+              <label for="contact-message" class="field__label" data-i18n="form.messageLabel">Mensaje *</label>
               <textarea
                 id="contact-message"
                 name="mensaje"
                 class="field__input"
                 placeholder="Cuéntanos sobre tu barra, carta o consulta..."
+                data-i18n-placeholder="form.messagePlaceholder"
                 required
               ></textarea>
             </div>
 
             <div class="form-footer">
-              <span class="form-note">Respondemos en menos de 24 horas hábiles.</span>
+              <span class="form-note" data-i18n="form.note">Respondemos en menos de 24 horas hábiles.</span>
               <button type="submit" class="btn btn--palm">
-                Enviar consulta
+                <span data-i18n="form.submit">Enviar consulta</span>
                 <span aria-hidden="true">&rarr;</span>
               </button>
             </div>
@@ -664,24 +680,24 @@
             alt="Pupuya"
             class="footer-brand__logo"
           />
-          <p class="footer-brand__title">Aperitivo de Huesillo</p>
-          <p class="footer-brand__credit">
+          <p class="footer-brand__title" data-i18n="footer.title">Aperitivo de Huesillo</p>
+          <p class="footer-brand__credit" data-i18n-html="footer.creditHtml">
             Elaborado artesanalmente en Pupuya, Chile, por la casa elaboradora <strong>Ovando Cid</strong>. 100% huesillo real, sin colorantes, sin saborizantes.
           </p>
         </div>
 
         <div>
-          <p class="footer-col__label">Explorar</p>
+          <p class="footer-col__label" data-i18n="footer.explore">Explorar</p>
           <ul class="footer-links">
-            <li><a href="#el-aperitivo">El Aperitivo</a></li>
-            <li><a href="#carta-cocteles">Carta de Cócteles</a></li>
-            <li><a href="#origen">Origen · Pupuya</a></li>
-            <li><a href="#contacto">HORECA &amp; Contacto</a></li>
+            <li><a href="#el-aperitivo" data-i18n="nav.aperitivo">El Aperitivo</a></li>
+            <li><a href="#carta-cocteles" data-i18n="nav.cocktails">Carta de Cócteles</a></li>
+            <li><a href="#origen" data-i18n="footer.originLink">Origen · Pupuya</a></li>
+            <li><a href="#contacto" data-i18n="footer.contactLink">HORECA &amp; Contacto</a></li>
           </ul>
         </div>
 
         <div>
-          <p class="footer-col__label">Comunidad</p>
+          <p class="footer-col__label" data-i18n="footer.community">Comunidad</p>
           <ul class="footer-links">
             <li>
               <a href="https://instagram.com/ovandocid" target="_blank" rel="noopener noreferrer">
@@ -694,13 +710,13 @@
       </div>
 
       <div class="site-footer__bottom">
-        <span>&copy; 2026 Ovando Cid · Pupuya, Chile. Todos los derechos reservados.</span>
-        <span class="footer-legal-warning">Beber con moderación · Prohibida su venta a menores de 18 años (+18)</span>
+        <span data-i18n="footer.copyright">&copy; 2026 Ovando Cid · Pupuya, Chile. Todos los derechos reservados.</span>
+        <span class="footer-legal-warning" data-i18n="footer.warning">Beber con moderación · Prohibida su venta a menores de 18 años (+18)</span>
       </div>
     </div>
   </footer>
 
-  <!-- Respaldo inline inmediato para el Age Gate (+18) antes de cargar main.js -->
+  <!-- Respaldo inline inmediato para el Age Gate (+18) -->
   <script>
     window.ovandoConfirmAge = window.ovandoConfirmAge || function () {
       try { window.localStorage.setItem('ovandocid_age_verified', 'true'); } catch (e) {}
@@ -713,6 +729,7 @@
       if (m) m.classList.add('is-shown');
     };
   </script>
-  <script src="./js/main.js?v=2"></script>
+  <script src="./js/i18n.js?v=3"></script>
+  <script src="./js/main.js?v=3"></script>
 </body>
 </html>

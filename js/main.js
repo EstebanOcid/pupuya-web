@@ -1,112 +1,126 @@
 /* ==========================================================================
    APERITIVO DE HUESILLO — OVANDO CID (PUPUYA, CHILE)
-   Lógica interactiva: Age Gate (+18), Header, Carta de Cócteles y Contacto
+   Lógica interactiva: Idiomas (ES/EN/PT/RU), Age Gate (+18), Header,
+   Carta de Cócteles y Contacto
    ========================================================================== */
 
 (() => {
   'use strict';
 
   const AGE_STORAGE_KEY = 'ovandocid_age_verified';
+  const LANG_STORAGE_KEY = 'ovandocid_lang';
+  const SUPPORTED_LANGS = ['es', 'en', 'pt', 'ru'];
 
-  /* ------------------------------------------------------------------------
-     DATOS DE LA CARTA DE CÓCTELES
-     Nota: Para reemplazar el placeholder de "Huesillo Sour", guarda la foto
-     vertical (proporción 4:5 o 3:4) en assets/images/coctel-huesillo-sour.png
-     y actualiza la propiedad `image` del objeto con id: 'sour'.
-     ------------------------------------------------------------------------ */
-  const COCKTAILS = [
-    {
-      id: 'spritz',
-      number: '01',
-      tag: 'N° 01 — Receta Estrella',
-      name: 'Huesillo Spritz',
-      description:
-        'Burbujeante, aéreo y dorado. El emblema de la tarde en la costa, donde la frescura del espumante eleva el perfume natural del huesillo.',
-      image: './assets/images/coctel-huesillo-spritz.png',
-      alt: 'Huesillo Spritz servido en copa de vino con lámina de huesillo y tomillo fresco bajo luz de verano',
-      ingredients: [
-        { item: 'Aperitivo de Huesillo', amount: '60 ml' },
-        { item: 'Espumante Brut bien frío', amount: '90 ml' },
-        { item: 'Agua con gas', amount: '30 ml' }
-      ],
-      glass: 'Copa de vino amplia con abundante hielo',
-      garnish: 'Lámina fina de huesillo y ramita de tomillo fresco',
-      steps: [
-        'Llena una copa de vino amplia con cubos grandes de hielo cristalino para enfriar la copa.',
-        'Vierte el Aperitivo de Huesillo, suma el espumante Brut muy frío y corona con un toque de agua con gas.',
-        'Integra con un giro suave de cucharilla y decora con una lámina de huesillo y tomillo fresco.'
-      ]
-    },
-    {
-      id: 'tonic',
-      number: '02',
-      tag: 'N° 02 — Fresco & Botánico',
-      name: 'Huesillo Tonic',
-      description:
-        'Ligero, seco y chispeante. El amargor elegante de la tónica realza la fruta limpia del huesillo sin opacar su suavidad de verano.',
-      image: './assets/images/coctel-huesillo-tonic.png',
-      alt: 'Huesillo Tonic en copa balón con burbujas doradas, hielo cristalino, tomillo y lámina de huesillo',
-      ingredients: [
-        { item: 'Aperitivo de Huesillo', amount: '60 ml' },
-        { item: 'Agua tónica seca bien fría', amount: '120 ml' },
-        { item: 'Piel de pomelo rosado', amount: '1 twist' }
-      ],
-      glass: 'Copa balón grande con hielo compacto',
-      garnish: 'Lámina de huesillo, tomillo fresco y perfume de pomelo',
-      steps: [
-        'Colma una copa balón con cubos grandes de hielo sólido y gira suavemente para templar el cristal.',
-        'Sirve el Aperitivo de Huesillo y vierte el agua tónica despacio por el borde interno para conservar su burbuja fina.',
-        'Exprime los aceites de la piel de pomelo sobre la copa y finaliza con tomillo y una lámina de huesillo.'
-      ]
-    },
-    {
-      id: 'sour',
-      number: '03',
-      tag: 'N° 03 — Aterciopelado & Cítrico',
-      name: 'Huesillo Sour',
-      description:
-        'Equilibrio vibrante entre acidez cítrica y textura sedosa. Una lectura de bar boutique que celebra el carácter puro de la fruta chilena.',
-      /* REEMPLAZAR PLACEHOLDER: cambiar `null` por './assets/images/coctel-huesillo-sour.png' (proporción vertical 4:5) */
-      image: null,
-      alt: 'Huesillo Sour en copa coupe con espuma sedosa y lámina fina de huesillo',
-      placeholderCaption: 'Fotografía editorial · Proporción vertical 4:5',
-      placeholderNote: 'Espacio reservado para la sesión de Huesillo Sour en copa coupe.',
-      ingredients: [
-        { item: 'Aperitivo de Huesillo', amount: '75 ml' },
-        { item: 'Jugo de limón sutil recién exprimido', amount: '25 ml' },
-        { item: 'Almíbar ligero de azúcar', amount: '10 ml' },
-        { item: 'Aquafaba o clara fresca (opcional)', amount: '15 ml' }
-      ],
-      glass: 'Copa coupe previamente enfriada',
-      garnish: 'Lámina delicada de huesillo apoyada en el borde',
-      steps: [
-        'Agita todos los ingredientes en coctelera sin hielo durante 10 segundos (dry shake) para crear una espuma fina y pareja.',
-        'Añade abundante hielo cristalino y agita con energía por 12 segundos hasta lograr frío intenso.',
-        'Realiza un doble colado sobre copa coupe fría y decora con una lámina sutil de huesillo.'
-      ]
-    },
-    {
-      id: 'rocas',
-      number: '04',
-      tag: 'N° 04 — Puro & Mineral',
-      name: 'En las Rocas',
-      description:
-        'La forma más honesta de descubrir 100% huesillo. Sin añadidos ni artificios: solo frío, cristal tallado y la luz ámbar de Pupuya.',
-      image: './assets/images/coctel-en-las-rocas.png',
-      alt: 'Aperitivo de Huesillo servido puro en vaso bajo de cristal tallado con esfera de hielo cristalino bajo luz dorada',
-      ingredients: [
-        { item: 'Aperitivo de Huesillo', amount: '90 ml' },
-        { item: 'Esfera o bloque grande de hielo', amount: '1 unidad' }
-      ],
-      glass: 'Vaso bajo (Old Fashioned) de cristal tallado',
-      garnish: 'Opcional: un leve perfume de piel de naranja fresca',
-      steps: [
-        'Coloca una esfera o cubo grande de hielo cristalino en un vaso bajo de cristal.',
-        'Vierte el Aperitivo de Huesillo directamente sobre el hielo y deja reposar 20 segundos para que abra su aroma frutal.',
-        'Si buscas un matiz cítrico sutil, perfuma el borde con piel de naranja fresca sin sumergirla.'
-      ]
+  let currentLang = 'es';
+  let currentCocktailIndex = 0;
+  let rerenderCocktail = null;
+
+  function getPack(lang) {
+    const dict = window.OVANDO_I18N || {};
+    return dict[lang] || dict.es || null;
+  }
+
+  function resolveInitialLang() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('lang') || '').toLowerCase();
+      if (SUPPORTED_LANGS.includes(q)) return q;
+    } catch (err) {
+      // Ignorar URLSearchParams restringido
     }
-  ];
+
+    try {
+      const saved = (window.localStorage.getItem(LANG_STORAGE_KEY) || '').toLowerCase();
+      if (SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch (err) {
+      // Ignorar almacenamiento restringido
+    }
+
+    return 'es';
+  }
+
+  function applyLanguage(lang, persist = true) {
+    const normalized = SUPPORTED_LANGS.includes(lang) ? lang : 'es';
+    const pack = getPack(normalized);
+    if (!pack) return;
+
+    currentLang = normalized;
+
+    if (persist) {
+      try {
+        window.localStorage.setItem(LANG_STORAGE_KEY, normalized);
+      } catch (err) {
+        // Continuar sin persistencia si localStorage está bloqueado
+      }
+    }
+
+    document.documentElement.lang = pack.htmlLang;
+    document.title = pack.metaTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', pack.metaDesc);
+
+    const ui = pack.ui || {};
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key && ui[key] !== undefined) {
+        el.textContent = ui[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-html');
+      if (key && ui[key] !== undefined) {
+        el.innerHTML = ui[key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key && ui[key] !== undefined) {
+        el.setAttribute('placeholder', ui[key]);
+      }
+    });
+
+    // Actualizar valores legibles de los radios de consulta HORECA
+    const typeValues = {
+      horeca: ui['form.typeHoreca'],
+      events: ui['form.typeEvents'],
+      private: ui['form.typePrivate']
+    };
+    document.querySelectorAll('input[name="tipo"][data-type-key]').forEach((input) => {
+      const k = input.getAttribute('data-type-key');
+      if (k && typeValues[k]) {
+        input.value = typeValues[k];
+      }
+    });
+
+    // Actualizar estado activo de todos los selectores de idioma (Age Gate, Header, Drawer)
+    document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-lang') === normalized;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-pressed', String(isMatch));
+    });
+
+    // Re-renderizar la ficha activa de la Carta de Cócteles en el nuevo idioma
+    if (typeof rerenderCocktail === 'function') {
+      rerenderCocktail(currentCocktailIndex, false);
+    }
+  }
+
+  window.ovandoSetLang = (lang) => applyLanguage(lang, true);
+
+  function initLanguageSwitcher() {
+    document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const lang = btn.getAttribute('data-lang');
+        if (lang) applyLanguage(lang, true);
+      });
+    });
+
+    applyLanguage(resolveInitialLang(), false);
+  }
 
   /* ------------------------------------------------------------------------
      1. AGE GATE (+18) CON PERSISTENCIA EN localStorage
@@ -117,7 +131,7 @@
       try {
         window.localStorage.setItem(AGE_STORAGE_KEY, 'true');
       } catch (err) {
-        // En entornos con almacenamiento restringido continuamos la sesión sin bloquear
+        // Continuar la sesión normalmente
       }
     }
     if (gate) {
@@ -139,7 +153,6 @@
     }
   }
 
-  // Exponer funciones globales como respaldo directo para onclick en cualquier entorno/preview
   window.ovandoConfirmAge = () => hideAgeGate(true);
   window.ovandoDenyAge = () => showAgeDenied();
 
@@ -200,7 +213,6 @@
     const setDrawerOpen = (open) => {
       if (!toggle || !drawer) return;
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', String(!open));
       document.body.classList.toggle('is-locked', open);
@@ -223,7 +235,6 @@
       }
     });
 
-    // Resaltar enlace activo según la sección en pantalla
     const sections = ['el-aperitivo', 'carta-cocteles', 'origen', 'contacto']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -248,7 +259,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. CARTA DE CÓCTELES INTERACTIVA
+     3. CARTA DE CÓCTELES INTERACTIVA (MULTILINGÜE)
      ------------------------------------------------------------------------ */
   function initCocktails() {
     const stage = document.getElementById('cocktail-stage');
@@ -268,8 +279,12 @@
 
     if (!stage || tabs.length === 0) return;
 
-    let currentIndex = 0;
     let switchTimer = null;
+
+    const getCocktails = () => {
+      const pack = getPack(currentLang);
+      return (pack && pack.cocktails) || [];
+    };
 
     const renderMedia = (cocktail) => {
       if (cocktail.image) {
@@ -282,10 +297,7 @@
         `;
       }
 
-      // Placeholder editorial vertical 4:5 (Art Déco) listo para reemplazar
       return `
-        <!-- REEMPLAZAR PLACEHOLDER DE ${cocktail.name.toUpperCase()}:
-             Configurar image: './assets/images/coctel-huesillo-sour.png' en js/main.js -->
         <div class="cocktail-placeholder" role="img" aria-label="${cocktail.alt}">
           <svg class="deco-sunburst deco-sunburst--tl" aria-hidden="true"><use href="#sunburst-corner" /></svg>
           <svg class="deco-sunburst deco-sunburst--tr" aria-hidden="true"><use href="#sunburst-corner" /></svg>
@@ -300,7 +312,8 @@
     };
 
     const updateDOM = (index) => {
-      const cocktail = COCKTAILS[index];
+      const list = getCocktails();
+      const cocktail = list[index];
       if (!cocktail) return;
 
       mediaEl.innerHTML = renderMedia(cocktail);
@@ -309,7 +322,7 @@
       descEl.textContent = cocktail.description;
       glassEl.textContent = cocktail.glass;
       garnishEl.textContent = cocktail.garnish;
-      countEl.textContent = `${cocktail.number} / 0${COCKTAILS.length}`;
+      countEl.textContent = `${cocktail.number} / 0${list.length}`;
 
       ingredientsEl.innerHTML = cocktail.ingredients
         .map(
@@ -337,11 +350,14 @@
     };
 
     const selectCocktail = (index, animate = true) => {
-      const normalized = (index + COCKTAILS.length) % COCKTAILS.length;
-      if (normalized === currentIndex && animate) return;
+      const list = getCocktails();
+      if (!list.length) return;
 
-      currentIndex = normalized;
-      const activeId = COCKTAILS[currentIndex].id;
+      const normalized = (index + list.length) % list.length;
+      if (normalized === currentCocktailIndex && animate) return;
+
+      currentCocktailIndex = normalized;
+      const activeId = list[currentCocktailIndex].id;
 
       tabs.forEach((tab) => {
         const isActive = tab.dataset.cocktail === activeId;
@@ -350,17 +366,19 @@
       });
 
       if (!animate) {
-        updateDOM(currentIndex);
+        updateDOM(currentCocktailIndex);
         return;
       }
 
       window.clearTimeout(switchTimer);
       stage.classList.add('is-transitioning');
       switchTimer = window.setTimeout(() => {
-        updateDOM(currentIndex);
+        updateDOM(currentCocktailIndex);
         stage.classList.remove('is-transitioning');
       }, 210);
     };
+
+    rerenderCocktail = selectCocktail;
 
     tabs.forEach((tab, idx) => {
       tab.addEventListener('click', () => selectCocktail(idx, true));
@@ -379,10 +397,9 @@
       });
     });
 
-    if (prevBtn) prevBtn.addEventListener('click', () => selectCocktail(currentIndex - 1, true));
-    if (nextBtn) nextBtn.addEventListener('click', () => selectCocktail(currentIndex + 1, true));
+    if (prevBtn) prevBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex - 1, true));
+    if (nextBtn) nextBtn.addEventListener('click', () => selectCocktail(currentCocktailIndex + 1, true));
 
-    // Tarjeta flotante del Hero -> scroll suave y asegura Huesillo Spritz seleccionado
     if (heroCard) {
       heroCard.addEventListener('click', (e) => {
         e.preventDefault();
@@ -392,13 +409,15 @@
       });
     }
 
-    // Precargar imágenes reales de los otros cócteles para transiciones instantáneas
-    COCKTAILS.forEach((c) => {
+    // Precargar imágenes reales de los otros cócteles
+    getCocktails().forEach((c) => {
       if (c.image) {
         const preload = new Image();
         preload.src = c.image;
       }
     });
+
+    updateDOM(currentCocktailIndex);
   }
 
   /* ------------------------------------------------------------------------
@@ -439,6 +458,9 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      const pack = getPack(currentLang);
+      const ui = (pack && pack.ui) || {};
+
       const nombre = form.elements.nombre.value.trim();
       const email = form.elements.email.value.trim();
       const mensaje = form.elements.mensaje.value.trim();
@@ -448,19 +470,27 @@
 
       if (!nombre || !emailValid || !mensaje) {
         feedback.textContent =
+          ui['form.error'] ||
           'Por favor completa tu nombre, un correo electrónico válido y tu mensaje para poder responderte.';
         feedback.classList.add('is-shown');
         return;
       }
 
-      feedback.textContent = `Gracias, ${nombre}. Recibimos tu consulta de ${tipo} y el equipo de Ovando Cid te responderá muy pronto a ${email}.`;
+      const template =
+        ui['form.success'] ||
+        'Gracias, {nombre}. Recibimos tu consulta de {tipo} y el equipo de Ovando Cid te responderá muy pronto a {email}.';
+
+      feedback.textContent = template
+        .replace('{nombre}', nombre)
+        .replace('{tipo}', tipo)
+        .replace('{email}', email);
       feedback.classList.add('is-shown');
       form.reset();
     });
   }
 
   /* ------------------------------------------------------------------------
-     INICIALIZACIÓN SEGURA (funciona incluso si DOMContentLoaded ya ocurrió)
+     INICIALIZACIÓN SEGURA
      ------------------------------------------------------------------------ */
   let initialized = false;
   function bootstrap() {
@@ -469,6 +499,7 @@
     initAgeGate();
     initNavigation();
     initCocktails();
+    initLanguageSwitcher();
     initReveal();
     initContactForm();
   }
