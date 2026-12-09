@@ -61,10 +61,9 @@
         'cocktails.kicker': 'El Ritual del Aperitivo',
         'cocktails.title': 'Carta de Cócteles',
         'cocktails.intro':
-          'Cuatro formas precisas de servir el verano. Proporciones limpias y hielo generoso para acompañar el atardecer.',
+          'Tres formas precisas de servir el verano. Proporciones limpias y hielo generoso para acompañar el atardecer.',
         'cocktails.tab1': 'Pupuya Spritz',
         'cocktails.tab2': 'Pupuya Tonic',
-        'cocktails.tab3': 'Pupuya Sour',
         'cocktails.tab4': 'Pupuya en las Rocas',
         'cocktails.ratios': 'Proporciones',
         'cocktails.glass': 'Cristalería',
@@ -184,34 +183,9 @@
           ]
         },
         {
-          id: 'sour',
-          number: '03',
-          tag: 'N° 03 — Aterciopelado & Cítrico',
-          name: 'Pupuya Sour',
-          description:
-            'Equilibrio vibrante entre acidez cítrica y textura sedosa. Una lectura de bar boutique que celebra el carácter puro de la fruta chilena.',
-          image: null,
-          alt: 'Pupuya Sour en copa coupe con espuma sedosa y lámina fina de huesillo',
-          placeholderCaption: 'Fotografía editorial · Proporción vertical 4:5',
-          placeholderNote: 'Espacio reservado para la sesión de Pupuya Sour en copa coupe.',
-          ingredients: [
-            { item: 'Aperitivo de Huesillo', amount: '75 ml' },
-            { item: 'Jugo de limón sutil recién exprimido', amount: '25 ml' },
-            { item: 'Almíbar ligero de azúcar', amount: '10 ml' },
-            { item: 'Aquafaba o clara fresca (opcional)', amount: '15 ml' }
-          ],
-          glass: 'Copa coupe previamente enfriada',
-          garnish: 'Lámina delicada de huesillo apoyada en el borde',
-          steps: [
-            'Agita todos los ingredientes en coctelera sin hielo durante 10 segundos (dry shake) para crear una espuma fina y pareja.',
-            'Añade abundante hielo cristalino y agita con energía por 12 segundos hasta lograr frío intenso.',
-            'Realiza un doble colado sobre copa coupe fría y decora con una lámina sutil de huesillo.'
-          ]
-        },
-        {
           id: 'rocas',
-          number: '04',
-          tag: 'N° 04 — Puro & Mineral',
+          number: '03',
+          tag: 'N° 03 — Puro & Mineral',
           name: 'Pupuya en las Rocas',
           description:
             'La forma más honesta de descubrir 100% huesillo. Sin añadidos ni artificios: solo frío, cristal tallado y la luz dorada de Pupuya.',
@@ -286,10 +260,9 @@
         'cocktails.kicker': 'The Aperitif Ritual',
         'cocktails.title': 'Cocktail Menu',
         'cocktails.intro':
-          'Four effortless ways to pour summer. Clean proportions and generous ice crafted for sunset.',
+          'Three effortless ways to pour summer. Clean proportions and generous ice crafted for sunset.',
         'cocktails.tab1': 'Pupuya Spritz',
         'cocktails.tab2': 'Pupuya Tonic',
-        'cocktails.tab3': 'Pupuya Sour',
         'cocktails.tab4': 'Pupuya on the Rocks',
         'cocktails.ratios': 'Proportions',
         'cocktails.glass': 'Glassware',
@@ -409,34 +382,9 @@
           ]
         },
         {
-          id: 'sour',
-          number: '03',
-          tag: 'No. 03 — Velvety & Bright',
-          name: 'Pupuya Sour',
-          description:
-            'A radiant balance of fresh citrus acidity and silky texture. A boutique-bar expression celebrating pure Chilean fruit.',
-          image: null,
-          alt: 'Pupuya Sour in a coupe glass with silky foam and delicate huesillo slice',
-          placeholderCaption: 'Editorial Photography · Vertical 4:5 Ratio',
-          placeholderNote: 'Reserved space for the Pupuya Sour coupe editorial shoot.',
-          ingredients: [
-            { item: 'Huesillo Aperitif', amount: '75 ml' },
-            { item: 'Freshly Squeezed Key Lime Juice', amount: '25 ml' },
-            { item: 'Light Simple Syrup', amount: '10 ml' },
-            { item: 'Aquafaba or Fresh Egg White (optional)', amount: '15 ml' }
-          ],
-          glass: 'Pre-chilled coupe glass',
-          garnish: 'Delicate huesillo slice resting on the rim',
-          steps: [
-            'Dry-shake all ingredients without ice for 10 seconds to create a fine, velvety foam.',
-            'Add abundant clear ice and shake briskly for 12 seconds until deeply chilled.',
-            'Double-strain into a chilled coupe glass and garnish with a thin huesillo slice.'
-          ]
-        },
-        {
           id: 'rocas',
-          number: '04',
-          tag: 'No. 04 — Pure & Mineral',
+          number: '03',
+          tag: 'No. 03 — Pure & Mineral',
           name: 'Pupuya on the Rocks',
           description:
             'The most honest way to taste 100% huesillo. Nothing added: just cold cut crystal and the warm golden light of Pupuya.',
@@ -511,10 +459,9 @@
         'cocktails.kicker': 'O Ritual do Aperitivo',
         'cocktails.title': 'Carta de Drinques',
         'cocktails.intro':
-          'Quatro maneiras precisas de servir o verão. Proporções limpas e gelo generoso para acompanhar o pôr do sol.',
+          'Três maneiras precisas de servir o verão. Proporções limpas e gelo generoso para acompanhar o pôr do sol.',
         'cocktails.tab1': 'Pupuya Spritz',
         'cocktails.tab2': 'Pupuya Tonic',
-        'cocktails.tab3': 'Pupuya Sour',
         'cocktails.tab4': 'Pupuya on the Rocks',
         'cocktails.ratios': 'Proporções',
         'cocktails.glass': 'Taça / Copo',
@@ -634,34 +581,9 @@
           ]
         },
         {
-          id: 'sour',
-          number: '03',
-          tag: 'Nº 03 — Aveludado & Cítrico',
-          name: 'Pupuya Sour',
-          description:
-            'Equilíbrio vibrante entre acidez cítrica e textura sedosa. Uma leitura de bar autoral que celebra a fruta pura do Chile.',
-          image: null,
-          alt: 'Pupuya Sour em taça coupe com espuma sedosa e lâmina fina de huesillo',
-          placeholderCaption: 'Fotografia editorial · Proporção vertical 4:5',
-          placeholderNote: 'Espaço reservado para o ensaio de Pupuya Sour em taça coupe.',
-          ingredients: [
-            { item: 'Aperitivo de Huesillo', amount: '75 ml' },
-            { item: 'Suco fresco de limão-taiti ou galego', amount: '25 ml' },
-            { item: 'Xarope simples leve', amount: '10 ml' },
-            { item: 'Aquafaba ou clara fresca (opcional)', amount: '15 ml' }
-          ],
-          glass: 'Taça coupe previamente gelada',
-          garnish: 'Lâmina delicada de huesillo apoiada na borda',
-          steps: [
-            'Bata todos os ingredientes na coqueteleira sem gelo por 10 segundos (dry shake) para formar espuma sedosa.',
-            'Adicione bastante gelo cristalino e agite vigorosamente por 12 segundos até gelar intensamente.',
-            'Faça dupla coagem para uma taça coupe gelada e decore com uma lâmina fina de huesillo.'
-          ]
-        },
-        {
           id: 'rocas',
-          number: '04',
-          tag: 'Nº 04 — Puro & Mineral',
+          number: '03',
+          tag: 'Nº 03 — Puro & Mineral',
           name: 'Pupuya on the Rocks',
           description:
             'A forma mais honesta de apreciar 100% huesillo. Sem artifícios: apenas gelo límpido, cristal lapidado e a luz dourada de Pupuya.',
@@ -736,10 +658,9 @@
         'cocktails.kicker': 'Ритуал аперитива',
         'cocktails.title': 'Коктейльная карта',
         'cocktails.intro':
-          'Четыре выверенных способа подать лето. Чистые пропорции и кристальный лёд для идеального заката.',
+          'Три выверенных способа подать лето. Чистые пропорции и кристальный лёд для идеального заката.',
         'cocktails.tab1': 'Pupuya Spritz',
         'cocktails.tab2': 'Pupuya Tonic',
-        'cocktails.tab3': 'Pupuya Sour',
         'cocktails.tab4': 'Pupuya со льдом',
         'cocktails.ratios': 'Пропорции',
         'cocktails.glass': 'Подача',
@@ -859,34 +780,9 @@
           ]
         },
         {
-          id: 'sour',
-          number: '03',
-          tag: '№ 03 — Бархатный и цитрусовый',
-          name: 'Pupuya Sour',
-          description:
-            'Яркий баланс свежей цитрусовой кислинки и шелковистой пены. Бутиковая барная подача, раскрывающая чистый характер чилийского фрукта.',
-          image: null,
-          alt: 'Коктейль Pupuya Sour в бокале купе с нежной пеной и ломтиком уэсильо',
-          placeholderCaption: 'Редакционная съёмка · Вертикальный формат 4:5',
-          placeholderNote: 'Зарезервированное место для фотографии Pupuya Sour в бокале купе.',
-          ingredients: [
-            { item: 'Аперитив из уэсильо', amount: '75 мл' },
-            { item: 'Свежевыжатый сок лайма', amount: '25 мл' },
-            { item: 'Лёгкий сахарный сироп', amount: '10 мл' },
-            { item: 'Аквафаба или белок (по желанию)', amount: '15 мл' }
-          ],
-          glass: 'Заранее охлаждённый бокал купе',
-          garnish: 'Тонкий ломтик уэсильо на краю бокала',
-          steps: [
-            'Энергично взбейте все ингредиенты в шейкере без льда 10 секунд (dry shake) для шелковистой пены.',
-            'Добавьте много чистого льда и взбивайте ещё 12 секунд до глубокого охлаждения.',
-            'Процедите через двойное сито в холодный бокал купе и украсьте тонким ломтиком уэсильо.'
-          ]
-        },
-        {
           id: 'rocas',
-          number: '04',
-          tag: '№ 04 — Чистый и минеральный',
+          number: '03',
+          tag: '№ 03 — Чистый и минеральный',
           name: 'Pupuya со льдом',
           description:
             'Самый честный способ почувствовать 100% уэсильо. Ничего лишнего: только прохлада, гранёный хрусталь и тёплый золотой свет Пупуйи.',
