@@ -41,7 +41,7 @@
         'hero.cardTitle': 'Pupuya Spritz',
         'hero.cardMeta': 'Espumante · Huesillo · Romero',
 
-        'purity.capLeft': 'Original y Natural · 750 cc',
+        'purity.capLeft': 'La hora dorada',
         'purity.capRight': '100% Fruta Real',
         'purity.kicker': 'Aperitivo de Huesillo — Ovando Cid',
         'purity.titleHtml': 'Solo huesillo. <span class="serif-italic">Nada más.</span>',
@@ -266,7 +266,7 @@
         'hero.cardTitle': 'Pupuya Spritz',
         'hero.cardMeta': 'Sparkling Wine · Huesillo · Rosemary',
 
-        'purity.capLeft': 'Original & Natural · 750 ml',
+        'purity.capLeft': 'Golden Hour',
         'purity.capRight': '100% Real Fruit',
         'purity.kicker': 'Huesillo Aperitif — Ovando Cid',
         'purity.titleHtml': 'Pure huesillo. <span class="serif-italic">Nothing else.</span>',
@@ -491,7 +491,7 @@
         'hero.cardTitle': 'Pupuya Spritz',
         'hero.cardMeta': 'Espumante · Huesillo · Alecrim',
 
-        'purity.capLeft': 'Original & Natural · 750 ml',
+        'purity.capLeft': 'A hora dourada',
         'purity.capRight': '100% Fruta Real',
         'purity.kicker': 'Aperitivo de Huesillo — Ovando Cid',
         'purity.titleHtml': 'Apenas huesillo. <span class="serif-italic">Nada mais.</span>',
@@ -716,7 +716,7 @@
         'hero.cardTitle': 'Pupuya Spritz',
         'hero.cardMeta': 'Игристое · Уэсильо · Розмарин',
 
-        'purity.capLeft': 'Оригинальный и натуральный · 750 мл',
+        'purity.capLeft': 'Золотой час',
         'purity.capRight': '100% натуральный фрукт',
         'purity.kicker': 'Аперитив из уэсильо — Ovando Cid',
         'purity.titleHtml': 'Только уэсильо. <span class="serif-italic">Ничего лишнего.</span>',
